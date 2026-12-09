@@ -1,0 +1,474 @@
+@import "./cube-icons.css";
+
+/* Shared button, input and dialog styles. */
+@layer components {
+  /* Keep these in the components layer: explicit caller utilities must win. */
+  .btn,
+  .button,
+  .btn-cta {
+    --cube-button-height: var(--cube-button-md);
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 28px;
+    min-height: var(--cube-button-height);
+    height: var(--cube-button-height);
+    box-sizing: border-box;
+    border: 1px solid var(--border-control);
+    border-radius: var(--cube-radius-control);
+    padding: 0 12px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    box-shadow: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms;
+  }
+
+  .btn-sm,
+  .button--sm {
+    --cube-button-height: var(--cube-button-sm);
+    min-width: 24px;
+    gap: 4px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  .btn-lg,
+  .button--lg,
+  .btn-cta {
+    --cube-button-height: var(--cube-button-lg);
+    min-width: 36px;
+    gap: 8px;
+    padding-inline: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .btn-cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  :is(.btn, .button):not(:disabled, [data-disabled], [aria-disabled="true"]):is(
+      :hover,
+      [data-hovered]
+    ) {
+    background: var(--cube-default-hover);
+    color: var(--text-primary);
+  }
+
+  :is(.btn, .button):not(:disabled, [data-disabled], [aria-disabled="true"]):is(
+      :active,
+      [data-pressed]
+    ) {
+    background: var(--cube-default-hover);
+    transform: none;
+  }
+
+  .btn-primary,
+  .button--primary,
+  .btn-cta {
+    border-color: transparent;
+    background: var(--action-primary);
+    color: var(--text-on-accent);
+  }
+
+  :is(.btn-primary, .button--primary, .btn-cta):not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ):is(:hover, [data-hovered]) {
+    border-color: transparent;
+    background: var(--action-hover);
+    color: var(--text-on-action-hover);
+  }
+
+  :is(.btn-primary, .button--primary, .btn-cta):not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ):is(:active, [data-pressed]) {
+    border-color: transparent;
+    background: var(--action-pressed);
+    color: var(--text-on-accent);
+  }
+
+  .btn-secondary,
+  .button--secondary,
+  .button--outline {
+    border: 1px solid var(--border-control);
+    background: var(--bg-surface);
+  }
+
+  .btn-tertiary,
+  .button--tertiary {
+    border-color: transparent;
+    background: var(--bg-subtle);
+  }
+
+  .btn-ghost,
+  .button--ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .button--danger {
+    border-color: transparent;
+    background: var(--status-danger);
+    color: #fff;
+  }
+
+  .button--danger-soft,
+  .button--dangerSoft {
+    border-color: transparent;
+    background: var(--status-danger-bg);
+    color: var(--status-danger);
+  }
+
+  :is(.btn-danger, .button--danger-soft, .button--dangerSoft):not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ):is(:hover, [data-hovered]) {
+    border-color: var(--status-danger);
+    background: color-mix(in srgb, var(--status-danger) 16%, transparent);
+    color: var(--status-danger);
+  }
+
+  .button--danger:not(:disabled, [data-disabled], [aria-disabled="true"]):is(
+      :hover,
+      [data-hovered]
+    ) {
+    background: color-mix(in srgb, var(--status-danger) 85%, black);
+    color: #fff;
+  }
+
+  :is(.btn, .button, .btn-cta):is(
+    :disabled,
+    [data-disabled],
+    [aria-disabled="true"]
+  ) {
+    border-color: var(--cube-border-primary);
+    background: var(--disabled-background);
+    color: var(--disabled-foreground);
+    opacity: 1;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .btn-icon,
+  .cube-close-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: var(--cube-radius-control);
+    padding: 4px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+
+  .cube-close-button {
+    background: var(--bg-subtle);
+  }
+
+  :is(.btn-icon, .cube-close-button):not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ):hover {
+    background: var(--cube-default-hover);
+    color: var(--text-primary);
+  }
+
+  :is(.btn-icon, .cube-close-button):is(
+    :disabled,
+    [data-disabled],
+    [aria-disabled="true"]
+  ) {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+  }
+
+  .button--icon-only,
+  .button[data-icon-only="true"] {
+    width: var(--cube-button-height);
+    min-width: var(--cube-button-height);
+    padding: 0;
+  }
+
+  .btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    padding-block: 3px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 150ms;
+  }
+
+  .btn-text:enabled:hover {
+    color: var(--text-accent);
+  }
+
+  .btn-text:disabled {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+  }
+
+  :is(.btn, .button, .btn-icon, .btn-text, .btn-cta, .cube-close-button):is(
+    :focus-visible:where([data-keyboard] *),
+    [data-focus-visible]:where([data-keyboard] *)
+  ) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .field-input,
+  .input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--cube-input-height);
+    box-sizing: border-box;
+    border: 1px solid var(--cube-border-tertiary);
+    border-radius: var(--cube-radius-input);
+    padding: 8px 16px;
+    background: var(--field-background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    box-shadow: none;
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+  }
+
+  .field-input::placeholder,
+  .input::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1;
+  }
+
+  :is(.field-input, .input):not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"],
+      :read-only
+    ):hover:not(:where(:focus:where([data-keyboard] *))) {
+    border-color: var(--cube-field-hover);
+  }
+
+  :is(.field-input, .input):is([aria-invalid="true"], [data-invalid]) {
+    border-color: var(--status-danger);
+  }
+
+  /* A single focus boundary takes visual priority over an invalid boundary.
+   * aria-invalid and the existing field error association remain unchanged. */
+  :is(.field-input, .input):focus:where([data-keyboard] *) {
+    border-color: var(--focus-ring);
+    box-shadow: inset 0 0 0 1px var(--focus-ring);
+    outline: none;
+  }
+
+  :is(.field-input, .input)[readonly] {
+    background: var(--cube-readonly-background);
+  }
+
+  :is(.field-input, .input):is(
+    :disabled,
+    [data-disabled],
+    [aria-disabled="true"]
+  ) {
+    border-color: var(--cube-border-primary);
+    background: var(--disabled-background);
+    color: var(--disabled-foreground);
+    opacity: 1;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  :is(.field-input, .input):disabled::placeholder {
+    color: var(--disabled-foreground);
+  }
+
+  textarea.field-input,
+  textarea.input {
+    height: auto;
+    min-height: 80px;
+  }
+
+  .modal__dialog,
+  .alert-dialog__dialog {
+    gap: 4px;
+    padding: 24px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    box-shadow: 0 24px 64px -12px var(--cube-overlay-shadow);
+  }
+
+  .modal__heading {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 36px;
+    letter-spacing: 0;
+  }
+
+  .alert-dialog__heading {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 28px;
+  }
+
+  .modal__footer,
+  .alert-dialog__footer {
+    gap: 8px;
+  }
+
+  .cube-icon {
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+  }
+
+  .cube-icon-20 {
+    width: 20px;
+    height: 20px;
+  }
+  .cube-icon-24 {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Modal outer geometry is a system invariant, including legacy call sites
+ * that supply a local radius utility. Inner cards/fields retain their radii. */
+:is(
+  .modal__dialog,
+  .alert-dialog__dialog,
+  dialog[open],
+  .cube-chat-edit-dialog,
+  .skills-detail-dialog
+),
+:is([role="dialog"], [role="alertdialog"])[aria-modal="true"]:not(
+    .workspace-sidebar-rail
+  ) {
+  border-radius: var(--cube-radius-modal) !important;
+}
+
+/* HeroUI retains focus management, keyboard dismissal and its aria label.
+ * Replace only its stock close glyph with the unmodified Cube asset. */
+:is(.modal__close-trigger, .modal__close-button, .alert-dialog__close-trigger) {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--cube-radius-control);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+:is(.modal__close-trigger, .modal__close-button, .alert-dialog__close-trigger)
+  > :is(svg, img) {
+  display: none;
+}
+
+:is(
+    .modal__close-trigger,
+    .modal__close-button,
+    .alert-dialog__close-trigger
+  ):not(:has(.cube-icon))::after {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("../assets/cube/xmark.svg") center / contain no-repeat;
+}
+
+:is(
+    .modal__close-trigger,
+    .modal__close-button,
+    .alert-dialog__close-trigger
+  ):not(:disabled):hover {
+  background: var(--cube-default-hover);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .btn,
+    .button,
+    .btn-icon,
+    .btn-text,
+    .btn-cta,
+    .cube-close-button,
+    .field-input,
+    .input
+  ) {
+    transition: none;
+  }
+}
+
+/* Modal-only scrim; other overlays keep their own semantic mask token. */
+:is(
+  .modal__backdrop--opaque,
+  .modal__backdrop--blur,
+  .alert-dialog__backdrop--opaque,
+  .alert-dialog__backdrop--blur
+):not(:has([data-subdialog-open])),
+.cube-modal-backdrop {
+  background-color: var(--cube-modal-backdrop);
+}
+dialog[open]::backdrop {
+  background-color: var(--cube-modal-backdrop);
+}
+
+/* The browser treats editable fields as :focus-visible:where([data-keyboard] *) even on click.
+ * HeroUI also paints its field ring on :focus-within:where([data-keyboard] *). Keep both neutral
+ * for pointer/initial focus; do not suppress validation or the caret. */
+:where(html:not([data-keyboard])) :where(input, textarea, select, [contenteditable]):focus:not([aria-invalid="true"], [data-invalid="true"]) {
+  outline-style: none;
+}
+
+:where(html:not([data-keyboard])) :is(.input, .textarea, .search-field__group):is(:focus, :focus-within, [data-focused="true"], [data-focus-within="true"]):not([aria-invalid="true"], [data-invalid="true"]) {
+  --tw-ring-color: transparent;
+  --field-border-focus: var(--field-border);
+  --field-focus: var(--field);
+}

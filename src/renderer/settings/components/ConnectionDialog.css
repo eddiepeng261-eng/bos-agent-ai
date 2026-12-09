@@ -1,0 +1,103 @@
+.connection-config-dialog {
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  gap: 20px;
+  border-radius: var(--cube-radius-modal);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 24px 64px -12px var(--cube-overlay-shadow);
+}
+.connection-config-dialog-wide {
+  width: 640px;
+}
+.connection-config-dialog [data-slot="modal-header"] {
+  padding-right: 40px;
+}
+.connection-config-dialog [data-slot="modal-heading"] {
+  font-family: var(--font-heading, Newsreader, Georgia, serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+}
+.connection-config-body {
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.connection-config-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex-shrink: 0;
+  gap: 10px;
+}
+.connection-config-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.connection-config-close:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.connection-config-close:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -4px;
+}
+.connection-config-close:disabled {
+  cursor: not-allowed;
+}
+.connection-config-dialog .settings-editor {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.connection-config-dialog input,
+.connection-config-dialog textarea {
+  max-width: 100%;
+}
+@media (max-width: 540px) {
+  .connection-config-dialog {
+    padding: 20px;
+  }
+}
+.connection-config-actions {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+}
+.connection-config-dialog .settings-editor .settings-field {
+  min-width: 0;
+}
+/* Configuration fields use the verified 40px Cube Input variant. */
+.connection-config-dialog input.field-input {
+  height: 40px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  border-color: var(--field-border);
+  background: var(--field-background);
+}
+.connection-config-dialog .settings-select {
+  width: 100%;
+  max-width: none;
+}
+.connection-config-dialog .settings-select [data-slot="select-trigger"] {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 24px;
+}

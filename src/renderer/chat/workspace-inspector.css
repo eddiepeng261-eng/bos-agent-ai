@@ -1,0 +1,40 @@
+.workspace-page-layout {
+  position: relative;
+}
+
+.workspace-inspector {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex: 0 0 auto;
+  outline: none;
+}
+
+.workspace-inspector-content {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.workspace-inspector.is-overlay {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  z-index: 61;
+  box-shadow: var(--overlay-shadow);
+}
+
+.workspace-inspector-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--cube-modal-backdrop);
+  cursor: default;
+}

@@ -1,0 +1,129 @@
+/* Work home 29718:159286: centered welcome/calendar, bottom composer. */
+.workspace-root .workspace-canvas.workspace-home {
+  padding: 0 24px 16px;
+  overflow: auto;
+  background: var(--background);
+}
+.workspace-root .workspace-home-layout {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding-top: 16px;
+}
+.workspace-root .workspace-home .workspace-home-content {
+  width: min(640px, 100%);
+  height: auto;
+  flex: 1;
+  margin: 0 auto;
+  padding: 0;
+  gap: 0;
+}
+.workspace-root .workspace-home .workspace-start-region {
+  flex: 1 0 auto;
+  justify-content: center;
+  padding-block: 48px;
+}
+.workspace-root .workspace-home .workspace-start-scroll {
+  flex: none;
+  overflow: visible;
+}
+.work-start-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+.work-start {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  color: var(--text-primary);
+  text-align: center;
+}
+.work-start h1 {
+  margin: 0;
+  font:
+    600 30px/36px "Newsreader",
+    var(--font-heading);
+  letter-spacing: 0;
+}
+.work-start p {
+  margin: 0;
+  font: 400 14px/20px var(--font-sans);
+  color: var(--text-muted);
+}
+.workspace-root .workspace-context-tray {
+  position: relative;
+  /* The tray sits fully below the surface: 8px breathing room above and below
+     the 28px folder row, 44px visible in total (Figma 26197:78664). */
+  margin: 0 16px;
+  padding: 8px 0;
+  border-radius: 0 0 12px 12px;
+  /* The surface belongs to the full tray, not the content-sized folder label. */
+  background: var(--cube-default-soft);
+}
+.workspace-context-tray .composer-folder-trigger {
+  display: flex;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 0 0 12px 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 400 14px/20px var(--font-sans);
+}
+.workspace-context-tray .composer-folder-trigger:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.workspace-home-footnote {
+  margin: 12px 0 0;
+  font: 400 12px/16px var(--font-sans);
+  text-align: center;
+  color: var(--text-muted);
+}
+.work-home-activity .token-activity {
+  margin: 0;
+  padding: 12px 20px;
+  border-color: var(--border-subtle-default);
+  background: light-dark(#ffffff, #121212);
+}
+.work-home-activity .token-activity-heading h2 {
+  margin: 0;
+  font: 500 14px/24px var(--font-sans);
+}
+.work-home-activity .token-activity-months span:last-child {
+  overflow: visible;
+}
+.work-home-activity .token-activity > p,
+.work-home-activity > button,
+.work-home-activity .token-activity > button {
+  margin: 0;
+  color: var(--text-secondary);
+  font: 400 12px/20px var(--font-sans);
+}
+.work-home-activity button:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+/* Cube orange ramp, confined to the home calendar; Settings keeps its palette. */
+.work-home-activity .token-level-0 {
+  background: light-dark(#fafafa, #202020);
+}
+.work-home-activity .token-level-1 {
+  background: #fff1ec;
+}
+.work-home-activity .token-level-2 {
+  background: #ffd8ca;
+}
+.work-home-activity .token-level-3 {
+  background: #ff9b76;
+}
+.work-home-activity .token-level-4 {
+  background: #c54a0a;
+}
+@media (max-width: 720px) {
+  .workspace-root .workspace-canvas.workspace-home {
+    padding-inline: 16px;
+  }
+}

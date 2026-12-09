@@ -1,0 +1,228 @@
+@font-face {
+  font-family: "Newsreader";
+  src: url("../public/assets/fonts/Newsreader-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+/* Final Work permission components: Figma 26407:65099 / 26415:65440.
+ * Selection and persistence remain owned by HeroUI and useWorkspacePermissions. */
+:root {
+  --permission-danger-text: #b91c1c;
+}
+html.dark {
+  --permission-danger-text: #fca5a5;
+}
+.permission-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+.permission-icon-hand {
+  mask-image: url("../assets/work-permissions/hand.svg");
+}
+.permission-icon-shield-check {
+  mask-image: url("../assets/work-permissions/shield-check.svg");
+}
+.permission-icon-shield-exclamation {
+  mask-image: url("../assets/work-permissions/shield-exclamation.svg");
+}
+.permission-icon-shield-exclamation-heading {
+  width: 20px;
+  height: 20px;
+  mask-image: url("../assets/work-permissions/shield-exclamation-heading.svg");
+}
+.permission-icon-check {
+  mask-image: url("../assets/work-permissions/check.svg");
+}
+.permission-icon-folder {
+  width: 24px;
+  height: 24px;
+  mask-image: url("../assets/work-permissions/folder.svg");
+}
+.permission-icon-terminal {
+  width: 24px;
+  height: 24px;
+  mask-image: url("../assets/work-permissions/terminal.svg");
+}
+.permission-icon-earth {
+  width: 24px;
+  height: 24px;
+  mask-image: url("../assets/work-permissions/earth.svg");
+}
+.workspace-root .workspace-composer .composer-permission {
+  width: auto;
+  flex-shrink: 0;
+}
+.permission-confirm-container {
+  padding: 16px;
+}
+.permission-confirm-dialog {
+  width: min(600px, calc(100vw - 32px));
+  max-width: none;
+  padding: 24px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--cube-border-primary);
+  box-shadow: 0 24px 64px -12px rgb(0 0 0 / 8%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+.permission-confirm-header {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+}
+.permission-confirm-icon {
+  color: var(--permission-danger-text);
+}
+.permission-confirm-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.permission-confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 !important;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.permission-confirm-body p {
+  margin: 0;
+}
+.permission-capabilities {
+  background: var(--bg-surface-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.permission-capability {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  position: relative;
+}
+.permission-capability + .permission-capability::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--cube-border-primary);
+}
+.permission-capability-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.permission-capability-title {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.permission-confirm-footer {
+  margin: 0 !important;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.permission-confirm-footer .btn {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.permission-confirm-footer .permission-confirm-cancel {
+  min-width: 88px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.permission-confirm-footer .permission-confirm-enable {
+  min-width: 128px;
+  border: 0;
+  background: var(--status-danger-bg);
+  color: var(--permission-danger-text);
+}
+.permission-confirm-footer .permission-confirm-enable:hover {
+  background: color-mix(in srgb, var(--status-danger) 16%, transparent);
+}
+.permission-confirm-footer .btn:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+/* Overlay inherits the current Cube token in both color modes. */
+
+.workspace-root .workspace-composer .composer-permission .select__value {
+  font: inherit;
+}
+.permission-tier-list [data-slot="list-box-item-indicator"] {
+  visibility: hidden;
+  width: 16px;
+  height: 16px;
+}
+.permission-tier-list
+  [data-slot="list-box-item-indicator"][data-visible="true"] {
+  visibility: visible;
+}
+
+/* Figma Work/FullAccessConfirmation 26415:65374. Menu remains separate. */
+.permission-full-access-dialog {
+  background: var(--overlay);
+  width: min(600px, calc(100vw - 32px));
+  padding: 24px;
+  border-radius: 24px;
+  border-color: var(--border-subtle-default);
+  box-shadow: var(--overlay-shadow);
+  gap: 16px;
+}
+.permission-full-access-dialog .permission-confirm-header { gap: 12px; }
+.permission-full-access-dialog .permission-confirm-heading {
+  min-width: 0;
+  font-family: "Newsreader", var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+}
+.permission-full-access-dialog .permission-confirm-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--danger-soft-foreground);
+}
+.permission-full-access-dialog .permission-confirm-body { gap: 16px; line-height: 24px; }
+.permission-full-access-dialog .permission-capabilities {
+  background: var(--field-background);
+  border: 1px solid var(--border-subtle-default);
+  border-radius: 12px;
+  padding: 8px 0;
+}
+.permission-full-access-dialog .permission-capability { gap: 12px; padding: 8px 16px; }
+.permission-full-access-dialog .permission-capability-copy { gap: 2px; }
+.permission-full-access-dialog .permission-capability .permission-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--text-secondary);
+}
+.permission-full-access-dialog .permission-capability-copy > p + p { font-size: 12px; line-height: 16px; }
+.permission-full-access-dialog .permission-confirm-footer { gap: 12px; }
+.permission-full-access-dialog .permission-confirm-footer button { transition: background-color 100ms linear; }
+.permission-full-access-dialog .permission-confirm-enable { background: var(--danger-soft); color: var(--danger-soft-foreground); }
+.permission-full-access-dialog .permission-confirm-enable:hover { background: color-mix(in srgb, var(--danger) 16%, transparent); }

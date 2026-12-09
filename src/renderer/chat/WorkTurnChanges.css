@@ -1,0 +1,58 @@
+.work-turn-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--cube-border-tertiary);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Keep the card in the gutter beside ChatWindow's centered 832px transcript.
+ * At 1280px the gutter fits a 184px card, a 24px inset and a 16px gap. */
+.work-turn-changes-entry {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-end: 24px;
+  z-index: 10;
+  margin: 0;
+  max-width: min(260px, calc((100% - 832px) / 2 - 40px));
+  box-shadow: var(--shadow-overlay);
+}
+
+@container workspace-chat-stage (width < 1280px) {
+  .work-turn-changes-entry { display: none; }
+}
+
+.work-turn-changes:hover { background: var(--cube-default-soft); }
+.work-turn-changes:focus-visible:where([data-keyboard] *) { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+.work-turn-changes-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.work-turn-changes-branch {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.work-turn-change-stats { display: inline-flex; flex: none; flex-wrap: wrap; align-items: baseline; gap: 0 8px; white-space: nowrap; }
+.work-change-additions { flex: none; color: var(--success); font-variant-numeric: tabular-nums; }
+.work-change-deletions { flex: none; color: var(--danger); font-variant-numeric: tabular-nums; }
+.work-turn-changes-note { color: var(--text-muted); font-size: 11px; line-height: 16px; }

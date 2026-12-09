@@ -1,0 +1,56 @@
+.settings-select.settings-select-compact {
+  min-width: 0;
+  max-width: min(230px, 100%);
+}
+
+.settings-select.settings-select-compact [data-slot="select-trigger"] {
+  height: var(--cube-button-sm);
+  min-height: var(--cube-button-sm);
+  padding: 0 8px;
+  gap: 8px;
+  border-color: var(--field-border);
+}
+
+.settings-select-compact [data-slot="select-value"] {
+  font-size: 14px;
+}
+
+.settings-select-compact [data-slot="select-indicator"] {
+  position: static;
+  color: var(--text-secondary);
+}
+
+.settings-select-popover.settings-select-compact {
+  width: min(256px, calc(100vw - 32px));
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px -4px var(--cube-overlay-shadow);
+}
+
+.settings-select-popover.settings-select-compact [data-slot="list-box"] > * + * {
+  margin-top: 2px;
+}
+
+.settings-select-popover.settings-select-compact [role="option"] {
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 36px 6px 8px;
+  border-radius: 6px;
+}
+
+.settings-select-compact .settings-option-copy {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@container (max-width: 480px) {
+  .settings-row:has(.settings-select-compact) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

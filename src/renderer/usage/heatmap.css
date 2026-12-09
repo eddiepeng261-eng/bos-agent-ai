@@ -1,0 +1,122 @@
+.token-activity {
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 20px;
+  margin-top: 24px;
+}
+.token-activity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.token-activity-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  margin-top: 12px;
+}
+.token-activity-caption button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.token-activity-caption button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.token-activity-grid {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  gap: 4px;
+}
+.token-activity-grid button,
+.token-activity-grid > span {
+  display: block;
+  border: 0;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 0;
+  padding: 0;
+}
+.token-level-0 {
+  background: var(--bg-surface-secondary, #f5f5f5);
+}
+.token-level-1 {
+  background: #bfdbfe;
+}
+.token-level-2 {
+  background: #93c5fd;
+}
+.token-level-3 {
+  background: #60a5fa;
+}
+.token-level-4 {
+  background: #2563eb;
+}
+.token-activity-grid button[data-highlight="true"] {
+  outline: 1px solid var(--text-primary);
+  outline-offset: 1px;
+}
+.token-activity-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 7px #0003;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+.token-activity-tooltip time,
+.token-activity-tooltip span {
+  display: block;
+}
+.token-activity-tooltip time {
+  color: var(--text-muted);
+}
+.token-activity-months {
+  position: relative;
+  height: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  margin-top: 12px;
+}
+.token-activity-months span {
+  position: absolute;
+  box-sizing: border-box;
+  padding-right: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.token-activity-months span:last-child {
+  padding-right: 0;
+}
+@container (max-width: 600px) {
+  .token-activity-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .token-activity-grid {
+    gap: 2px;
+  }
+  .token-activity-months {
+    font-size: 10px;
+  }
+}

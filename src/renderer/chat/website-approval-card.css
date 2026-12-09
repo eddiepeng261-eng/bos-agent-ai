@@ -1,0 +1,98 @@
+.workspace-root .request-composer-request[data-request-type="website"] {
+  width: min(640px, 100%);
+}
+.website-approval {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 20px;
+}
+.website-approval-kind {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+.website-approval-kind .cube-icon {
+  flex-shrink: 0;
+}
+.website-approval-title {
+  margin: 0;
+  font-weight: 500;
+}
+.website-approval-target {
+  margin: 0;
+  padding: 12px;
+  border-radius: 4px;
+  background: light-dark(var(--background), var(--surface-tertiary));
+  font: 14px/20px var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.website-approval-scope-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--text-secondary);
+}
+.website-approval-scope {
+  min-width: 0;
+  max-width: 100%;
+}
+.website-approval-scope .select__trigger {
+  min-height: 32px;
+  height: auto;
+  padding: 6px 28px 6px 8px;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+.website-approval-scope .select__value {
+  white-space: normal;
+}
+.website-approval-scope .select__indicator {
+  right: 8px;
+}
+.website-approval-scope-popover {
+  max-width: min(320px, calc(100vw - 24px));
+  background: light-dark(var(--surface), var(--surface-tertiary));
+  border: 1px solid var(--border-subtle);
+}
+.website-approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.website-approval-decisions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.website-approval-actions .button {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.website-approval-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+.website-approval-details p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

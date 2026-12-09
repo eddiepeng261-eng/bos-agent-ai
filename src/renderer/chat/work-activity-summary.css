@@ -1,0 +1,52 @@
+.work-activity-summary { margin-block: 12px 4px; min-width: 0; color: var(--text-secondary); font-size: 16px; font-weight: 400; line-height: 26px; }
+.work-activity-totals { min-width: 0; max-width: 100%; color: var(--text-secondary); font-size: 14px; font-weight: 400; line-height: 22px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; min-height: 22px; }
+.work-activity-total { white-space: nowrap; }
+.work-activity-diff { display: inline-flex; gap: 8px; white-space: nowrap; }
+.work-activity-sample-note { min-width: 0; overflow-wrap: anywhere; font-size: 14px; color: var(--text-muted); }
+.work-activity-behavior { color: var(--text-muted); height: 26px; margin-top: 4px; overflow: hidden; }
+.work-rolling-count { display: inline-flex; vertical-align: top; font-variant-numeric: tabular-nums; }
+.work-roll { position: relative; display: inline-grid; height: 22px; overflow: hidden; vertical-align: top; mask-image: linear-gradient(transparent, black 16%, black 84%, transparent); }
+.work-roll > span { grid-area: 1/1; display: block; white-space: nowrap; }
+.work-roll-digit { width: 1ch; --work-roll-duration: 180ms; }
+.work-activity-behavior .work-roll { height: 26px; }
+.work-roll-label { max-width: 100%; --work-roll-duration: 230ms; }
+.work-roll-label > span { overflow: hidden; text-overflow: ellipsis; }
+.work-roll-out { position: absolute; inset: 0; animation: work-roll-out var(--work-roll-duration) cubic-bezier(.22,.68,0,1) both; }
+.work-roll-in { animation: work-roll-in var(--work-roll-duration) cubic-bezier(.22,.68,0,1) both; }
+.work-roll[data-direction="down"] { --work-roll-travel: -100%; }
+@keyframes work-roll-in { from { transform: translateY(var(--work-roll-travel, 100%)); opacity: .3; } to { transform: translateY(0); opacity: 1; } }
+@keyframes work-roll-out { from { transform: translateY(0); opacity: 1; } to { transform: translateY(calc(-1 * var(--work-roll-travel, 100%))); opacity: .3; } }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .work-roll { mask-image: none; }
+  .work-roll-out { display: none; animation: none; }
+  .work-roll-in { animation: none; }
+}
+@media (forced-colors: active) {
+  .work-activity-summary :is(.work-change-additions, .work-change-deletions, .work-activity-sample-note) { color: CanvasText; }
+}
+
+/* A process heading stays one line as elapsed time grows. The count digits
+ * remain fixed while their text labels yield space on narrow workspaces. */
+/* Match the heading's 20px count rhythm; its 4px block padding is retained. */
+.process-summary-trailing { overflow: hidden; line-height: 20px; }
+.process-summary-trailing .work-activity-totals {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  height: 20px;
+  min-height: 20px;
+  line-height: 20px;
+}
+.process-summary-trailing .work-roll { height: 20px; }
+.process-summary-trailing .work-activity-total {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+}
+.process-summary-trailing .work-activity-total > [aria-hidden="true"],
+.process-summary-trailing .work-activity-sample-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.process-summary-trailing .work-rolling-count { flex-shrink: 0; }
+.process-summary-trailing .work-activity-diff { min-width: 0; overflow: hidden; }

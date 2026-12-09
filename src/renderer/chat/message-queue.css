@@ -1,0 +1,110 @@
+.workspace-composer,
+.chat-composer {
+  position: relative;
+}
+.composer-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 832px);
+  margin-inline: auto;
+}
+.workspace-message-queue {
+  --queue-row-height: 32px;
+  --queue-row-gap: 6px;
+  --queue-padding-block: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--queue-row-gap);
+  width: calc(100% - 48px);
+  max-height: calc(5 * var(--queue-row-height) + 4 * var(--queue-row-gap) + 2 * var(--queue-padding-block) + 1px);
+  margin: 0 auto;
+  padding: var(--queue-padding-block) 8px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  list-style: none;
+  border: 1px solid light-dark(#ececf0, var(--border-subtle));
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--bg-subtle);
+  color: var(--ui-content);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.08);
+}
+.workspace-queue-row {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  height: var(--queue-row-height);
+}
+.workspace-queue-content {
+  flex: 1;
+  min-width: 0;
+}
+.workspace-queue-text,
+.workspace-queue-attachments {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-queue-text {
+  line-height: 18px;
+}
+.workspace-queue-attachments {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 14px;
+}
+.workspace-queue-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 4px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+}
+.workspace-queue-steer {
+  width: 76px;
+}
+.workspace-queue-withdraw {
+  width: 28px;
+}
+.workspace-queue-action:enabled {
+  cursor: pointer;
+}
+.workspace-queue-action:enabled:hover {
+  background: var(--bg-hover);
+}
+.workspace-queue-action:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.workspace-queue-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.workspace-queue-paused {
+  margin: 0 24px;
+  color: var(--status-warning);
+  font-size: 12px;
+  line-height: 18px;
+}
+.workspace-admission-waiting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.workspace-admission-waiting .workspace-queue-action {
+  height: 26px;
+  padding: 0 8px;
+}

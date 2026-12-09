@@ -1,0 +1,17 @@
+.model-quota-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foreground);
+}
+.model-quota-trigger:hover { background: var(--bg-hover); }
+.model-quota-trigger:focus-visible:where([data-keyboard] *) { outline: 2px solid var(--ring); }
+.model-quota-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.model-connection-quota { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }

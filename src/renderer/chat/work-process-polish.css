@@ -1,0 +1,421 @@
+/* Base layout for the Work-only narration disclosure. */
+.workspace-root .workspace-canvas .process-narration-summary { display: flex; min-width: 0; min-height: 28px; align-items: center; gap: 6px; padding: 4px 0; font-size: 14px; line-height: 20px; cursor: pointer; list-style: none; }
+.workspace-root .workspace-canvas .process-narration-summary::-webkit-details-marker { display: none; }
+.workspace-root .workspace-canvas .process-narration-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-root .workspace-canvas .process-narration-summary:focus-visible:where([data-keyboard] *) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.workspace-root .workspace-canvas .process-narration[open] > summary > .process-narration-caret { transform: rotate(90deg); }
+.workspace-root .workspace-canvas .process-narration-body { padding: 8px 0 12px 18px; }
+
+/* Process summaries share the reply's left edge; symbols do not form a gutter. */
+.workspace-root .workspace-canvas .process-summary-row { padding-inline: 0; }
+.workspace-root .workspace-canvas .process-narration-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.workspace-root .workspace-canvas .process-narration-title {
+  flex: 0 0 auto;
+  max-width: 60%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.workspace-root .workspace-canvas .process-narration-title:last-child { max-width: 100%; }
+.workspace-root .workspace-canvas .process-narration-description {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+.workspace-root .workspace-canvas .conversation-tool-summary { color: var(--text-muted); }
+.workspace-root .workspace-canvas .process-narration-summary:is(:hover, :focus-visible:where([data-keyboard] *)) .process-narration-description { color: var(--text-primary); }
+@media (forced-colors: active) {
+  .workspace-root .workspace-canvas :is(.process-narration-title, .process-narration-description, .conversation-tool-summary) { color: CanvasText; }
+}
+/* Keep short action verbs readable; the object path owns truncation. */
+.workspace-root .workspace-canvas .conversation-process .conversation-tool-trigger > .conversation-tool-name.font-medium { flex-shrink: 0; }
+
+/* Match the Work process text and summaries without changing Chat typography. */
+.workspace-root .workspace-canvas :is(
+  .process-summary-row,
+  .process-narration-summary,
+  .conversation-process .conversation-tool-trigger,
+  .conversation-process .thinking-row-header,
+  .conversation-process .thinking-row-compact,
+  .thinking-row-summary,
+  .conversation-process .conversation-tool-trigger > .conversation-tool-name.font-medium,
+  .conversation-tool-summary,
+  .conversation-tool-status,
+  .conversation-model-waiting
+) { font-size: 16px; }
+/* Long state labels may share a narrow row with a tool name and its summary. */
+.workspace-root .workspace-canvas .conversation-tool-status { min-width: 0; flex-shrink: 1; }
+.workspace-root .workspace-canvas .conversation-tool-status > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Work tool details retain their disclosure and error affordances. */
+.workspace-root .workspace-canvas .conversation-tool-data > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding-block: 4px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.workspace-root .workspace-canvas .conversation-tool-data-caret { flex: none; transition: transform 150ms ease-out; }
+.workspace-root .workspace-canvas .conversation-tool-data[open] > summary > .conversation-tool-data-caret { transform: rotate(90deg); }
+.workspace-root .workspace-canvas .conversation-tool[data-status="error"] .conversation-tool-status { color: var(--status-danger); }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .workspace-canvas .conversation-tool-data-caret { transition: none; }
+}
+
+/* Secondary actions remain quieter than the answer; only hover lifts their ink. */
+.workspace-root .workspace-canvas :is(.conversation-tool-data > summary, .thinking-row-summary) {
+  color: var(--text-muted);
+}
+.workspace-root .workspace-canvas .conversation-tool-content { padding: 4px 0 6px; }
+.workspace-root .workspace-canvas .conversation-tool-data { margin-top: 4px; }
+.workspace-root .workspace-canvas .conversation-tool-data > summary {
+  justify-content: flex-start;
+  gap: 4px;
+  min-height: 24px;
+  padding-block: 2px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.workspace-root .workspace-canvas .conversation-tool-data > summary:is(:hover, :focus-visible:where([data-keyboard] *)) {
+  color: var(--text-primary);
+}
+.workspace-root .workspace-canvas .conversation-tool-content .markdown-code-block { margin-block: 4px 6px; }
+.workspace-root .workspace-canvas .conversation-tool-metadata { margin-block: 0 4px; }
+
+/* Outrank the earlier Work caret skin, even when this import is emitted first. */
+.workspace-root .workspace-canvas .conversation-tool-trigger > .conversation-tool-caret,
+.workspace-root .workspace-canvas .conversation-tool-data > summary > .conversation-tool-data-caret,
+.workspace-root .workspace-canvas .process-narration-summary > .process-narration-caret { mask-image: url("../assets/cube-icons/chevron-right.svg"); }
+/* Detail prose is supporting context, not another answer. */
+.workspace-root .workspace-canvas :is(.thinking-row-body, .process-narration-body) {
+  margin-top: 4px;
+  padding: 2px 0 4px 12px;
+  border-left: 0;
+}
+.workspace-root .workspace-canvas .thinking-row-body::before { display: none; }
+.workspace-root .workspace-canvas :is(.thinking-row-body, .process-narration-body) .markdown-content {
+  color: var(--text-muted);
+}
+/* Native disclosures animate their own height without clipping neighboring rows. */
+@supports (interpolate-size: allow-keywords) {
+  .workspace-root .workspace-canvas .conversation-tool-data { interpolate-size: allow-keywords; }
+  .workspace-root .workspace-canvas .conversation-tool-data::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: block-size 180ms ease-out, opacity 150ms ease-out, content-visibility 180ms allow-discrete;
+  }
+  .workspace-root .workspace-canvas .conversation-tool-data[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .workspace-canvas .conversation-tool-data::details-content { transition: none; }
+}
+
+/* Event icons sit on the rail; nested content stays in the label column. */
+.workspace-root .workspace-canvas .conversation-process > .transcript-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+  position: relative;
+  min-width: 0;
+}
+/* Process containers grow naturally; only terminal content may scroll. */
+.workspace-root .workspace-canvas .work-process-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+.workspace-root .workspace-canvas .work-process-list:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.workspace-root .workspace-canvas .work-tool-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+.workspace-root .workspace-canvas .work-process-list > *,
+.workspace-root .workspace-canvas .work-tool-group-list > * {
+  flex-shrink: 0;
+}
+.workspace-root .workspace-canvas .work-reply-content:not(:first-child) {
+  margin-top: calc(var(--spacing) * 4);
+}
+/* File grids reset margins outside Tailwind's utility layer. Keep the reply-to-delivery gap explicit. */
+.workspace-root .workspace-canvas .work-reply-content + .message-file-attachments {
+  margin-block-start: calc(var(--spacing) * 4);
+}
+.workspace-root .workspace-canvas .work-tool-details {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+.workspace-root .workspace-canvas .work-tool-details:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+/* Reuse ScrollShadow's automatic detection, showing only its bottom mask.
+ * No overlay intercepts input; no overflow or the scroll end removes the fade. */
+.workspace-root .workspace-canvas .work-scroll-fade[data-top-scroll="true"] {
+  --scroll-linear-gradient: 180deg, #000, #000;
+}
+.workspace-root .workspace-canvas .work-scroll-fade:is([data-bottom-scroll="true"], [data-top-bottom-scroll="true"]) {
+  --scroll-linear-gradient: 180deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+}
+@supports (animation-timeline: scroll(self)) {
+  .workspace-root .workspace-canvas .work-scroll-fade[data-scroll-shadow-mode="auto"] {
+    --scroll-linear-gradient: 180deg, #000 calc(100% - var(--scroll-shadow-end-fade)), transparent;
+  }
+}
+.workspace-root .workspace-canvas .conversation-process .conversation-tool-name:not(.work-current-action),
+.workspace-root .workspace-canvas .thinking-row-name:not(.work-current-action) {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.workspace-root .workspace-canvas .conversation-tool-trigger:is(:hover, :focus-visible:where([data-keyboard] *)) .conversation-tool-name:not(.work-current-action) {
+  color: var(--text-primary);
+}
+
+/* One typographic and icon scale across Work process disclosure levels. */
+.workspace-root .workspace-canvas :is(
+  .process-summary-row, .process-narration-summary, .conversation-tool-trigger,
+  .conversation-tool-name, .conversation-tool-summary, .conversation-tool-status,
+  .conversation-tool-data > summary, .thinking-row-header, .thinking-row-compact,
+  .thinking-row-name, .thinking-row-summary
+) { text-align: left; font-weight: 400; justify-content: flex-start; }
+.workspace-root .workspace-canvas :is(
+  .conversation-tool-trigger, .conversation-tool-data > summary, .process-summary-row,
+  .process-narration-summary, .thinking-row-header, .thinking-row-compact
+) :is(.cube-icon, svg) { width: 18px !important; height: 18px !important; flex-shrink: 0; }
+
+/* File loading/verification copy follows the same inset as file notices. */
+.workspace-root .workspace-canvas .work-output-loading {
+  justify-content: stretch;
+  padding-inline: 16px;
+  text-align: left;
+}
+
+/* Agent groups use the same Work scale without changing shared Chat rows. */
+.workspace-root .workspace-canvas .work-agent-summary,
+.workspace-root .workspace-canvas .work-agent-row,
+.workspace-root .workspace-canvas .work-agent-title,
+.workspace-root .workspace-canvas .work-agent-copy,
+.workspace-root .workspace-canvas .work-agent-detail,
+.workspace-root .workspace-canvas .work-agent-summary button {
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  line-height: 20px;
+}
+.workspace-root .workspace-canvas .work-agent-summary .cube-icon,
+.workspace-root .workspace-canvas .work-agent-stop .cube-icon,
+.workspace-root .workspace-canvas .work-agent-row .cube-icon,
+.workspace-root .workspace-canvas .work-agent-row svg {
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0;
+}
+.workspace-root .workspace-canvas .work-agent-summary > .work-agent-label { order: 1; }
+.workspace-root .workspace-canvas .work-agent-summary > .work-agent-caret { order: 2; }
+.workspace-root .workspace-canvas .work-agent-summary > .work-agent-actions { order: 3; }
+.workspace-root .workspace-canvas .work-agent-summary {
+  justify-content: flex-start;
+}
+.workspace-root .workspace-canvas .work-agent-row {
+  grid-template-columns: 18px minmax(0, max-content) minmax(0, max-content) 18px;
+  justify-content: start;
+}
+.workspace-root .workspace-canvas .work-agent-status {
+  min-width: 0;
+  overflow: hidden;
+}
+.workspace-root .workspace-canvas .work-agent-status > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workspace-root .workspace-canvas .work-agent-status:empty { display: none; }
+.workspace-root .workspace-canvas .work-agent-row:has(> .work-agent-status:empty) {
+  grid-template-columns: 18px minmax(0, max-content) 18px;
+}
+.workspace-root .workspace-canvas .work-agent-row > .work-agent-caret { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .workspace-canvas .work-agent-caret { transition: none; }
+}
+
+/* Work disclosure geometry: shared row rhythm across both adapters. */
+.workspace-root .workspace-canvas .conversation-process :is(
+  .process-summary-row, .process-narration-summary, .thinking-row-header,
+  .thinking-row-compact, .conversation-tool-trigger, .conversation-tool-data > summary
+) {
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 0;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+.workspace-root .workspace-canvas .conversation-process :is(.thinking-row, .conversation-tool, .process-narration) { margin-block: 0; }
+.workspace-root .workspace-canvas .conversation-process :is(
+  .thinking-row-body, .process-narration-body, .conversation-tool-content, .work-tool-group-list
+) {
+  margin-top: 0;
+  padding: 4px 0 4px 12px;
+  min-width: 0;
+}
+.workspace-root .workspace-canvas .conversation-process :is(
+  .conversation-process-caret, .conversation-tool-caret, .conversation-tool-data-caret,
+  .thinking-row-caret, .process-narration-caret
+) {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px;
+  margin-inline: 0;
+}
+
+/* Tool rows have an 18px action icon plus a 6px gap. Reserve that same
+ * slot on text-only peers so all activity labels share one starting edge. */
+.workspace-root .workspace-canvas .conversation-process > .transcript-disclosure-body :is(
+  .thinking-row-header, .thinking-row-compact, .process-narration-summary, .process-summary-row:not(:has(> svg))
+) { padding-left: 24px; }
+/* Plain narration is a sibling activity, not the final answer. Both adapters
+ * share its text column and quieter ink, including non-collapsible narration. */
+.workspace-root .workspace-canvas .conversation-process :is(
+  .process-narration-plain
+) {
+  padding: 4px 0 4px 24px;
+  margin-block: 0;
+  min-width: 0;
+}
+.workspace-root .workspace-canvas .conversation-process :is(
+  .process-narration-plain
+) .markdown-content {
+  color: var(--text-secondary);
+}
+.workspace-root .workspace-canvas .conversation-process :is(
+  .process-narration-plain
+) .markdown-content > :is(p:first-child, p:last-child) { margin-block: 0; }
+/* Expanded prose/details align with their parent's label, not its icon slot. */
+.workspace-root .workspace-canvas .conversation-process :is(
+  .thinking-row-body, .process-narration-body, .conversation-tool-content
+) { padding-left: 24px; }
+
+/* Retain the caret slot to avoid label jumps, but reveal it only on intent. */
+.workspace-root .workspace-canvas :is(.conversation-process-caret, .conversation-tool-caret, .conversation-tool-data-caret, .thinking-row-caret, .process-narration-caret, .work-agent-caret) { opacity: 0; }
+.workspace-root .workspace-canvas :is(summary, button):is(:hover, :focus-visible:where([data-keyboard] *)) :is(.conversation-process-caret, .conversation-tool-caret, .conversation-tool-data-caret, .thinking-row-caret, .process-narration-caret, .work-agent-caret) { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .workspace-root .workspace-canvas :is(.conversation-process-caret, .conversation-tool-caret, .conversation-tool-data-caret, .thinking-row-caret, .process-narration-caret, .work-agent-caret) { opacity: 1; }
+}
+
+/* Reasoning disclosure: compact trailing affordance, without shrinking its row target. */
+.workspace-root .workspace-canvas .conversation-process .thinking-row-header { gap: 4px; }
+.workspace-root .workspace-canvas .conversation-process .thinking-row-caret {
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 14px;
+}
+
+.workspace-root .workspace-canvas .conversation-process > .transcript-disclosure-body :is(.thinking-row-header, .thinking-row-compact, .process-summary-row:not(:has(> svg))) { padding-left: 0; }
+.workspace-root .workspace-canvas .conversation-process .thinking-row-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-right: 2px;
+}
+.workspace-root .workspace-canvas .work-tool-group .process-tool-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.workspace-root .workspace-canvas .work-tool-group .process-tool-group-label > .cube-icon {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px;
+}
+.workspace-root .workspace-canvas .process-action-summary {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Only an expanded group/detail receives a hierarchy rail. Narration remains
+ * in the message column rather than inheriting a fictional action-icon slot. */
+.workspace-root .workspace-canvas .conversation-process :is(.work-tool-group-list, .conversation-tool-content, .thinking-row-body, .process-narration-body) {
+  margin-left: 8px;
+  padding-left: 15px;
+  border-left: 1px solid var(--border-subtle-primary);
+}
+.workspace-root .workspace-canvas .conversation-process :is(.process-narration-summary, .process-narration-plain) { padding-left: 0; }
+.workspace-root .workspace-canvas .conversation-process .process-narration-plain .markdown-content {
+  color: var(--text-primary);
+}
+
+/* Root content has no rail; child rails remain scoped to expanded details. */
+.workspace-root .workspace-canvas .conversation-process > .work-process-list {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+.workspace-root .workspace-canvas .conversation-process .conversation-tool-data[open] > .markdown-code-block {
+  margin-left: 0;
+}
+/* Tool payloads use the canonical Cube CodeBlock surface. */
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"][data-language="plaintext"] {
+  background: var(--surface-primary);
+  border-color: var(--border-subtle-primary);
+}
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"][data-tone="error"] {
+  background: var(--status-danger-bg);
+  border-color: var(--status-danger);
+  color: var(--text-primary);
+}
+.workspace-root .workspace-canvas .conversation-process .markdown-code-block[data-surface="tool"][data-tone="error"] :is(.markdown-code-pre, .markdown-code-highlight) {
+  color: var(--text-primary);
+}
+
+/* Work thinking is process prose, not a nested disclosure or a final answer. */
+.workspace-root .workspace-canvas .conversation-process :is(.work-thinking-prose, .work-thinking-status) {
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.workspace-root .workspace-canvas .conversation-process .work-thinking-prose > .markdown-content {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+/* Terminal tool payloads sit inside larger surfaces, not pill-shaped cards. */
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"] {
+  border-radius: var(--radius-xl);
+}

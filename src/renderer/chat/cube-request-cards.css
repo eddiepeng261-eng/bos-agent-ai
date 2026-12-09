@@ -1,0 +1,106 @@
+/* Work's decision dock fills the composer width. Component sample widths are
+ * not layout constraints. Keep the two request protocols distinct. */
+.question-choice-header {
+  display: contents;
+}
+.question-choice-hover-arrow {
+  display: none;
+}
+
+.workspace-root .approval-bar-tool-icon[data-cube-icon="terminal"] {
+  mask-image: url("../assets/cube-icons/terminal-line.svg");
+}
+.workspace-root
+  .request-composer-request:not([data-request-type="website"])
+  .request-composer-question {
+  background: var(--surface-secondary);
+}
+.workspace-root
+  .request-composer-question
+  [data-question-kind="clarification"]
+  .question-choice-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.workspace-root
+  .request-composer-question
+  [data-question-kind="clarification"]
+  .question-choice-heading {
+  display: none;
+}
+.workspace-root
+  .request-composer-question
+  [data-question-kind="clarification"]
+  .question-choice-description {
+  font-size: 13px;
+  line-height: 20px;
+}
+.workspace-root .request-composer-question .question-choice-option {
+  min-height: 32px;
+  background: var(--surface-tertiary);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.workspace-root .request-composer-question .question-choice-option:hover,
+.workspace-root
+  .request-composer-question
+  .question-choice-option[aria-checked="true"] {
+  background: var(--bg-selected);
+}
+.workspace-root
+  .request-composer-question
+  .question-choice-option[aria-checked="true"]:hover {
+  background: var(--surface-tertiary);
+}
+.workspace-root .request-composer-question .question-choice-radio {
+  flex-basis: 20px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cube-default-soft);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+}
+.workspace-root .request-composer-question .question-choice-radio::before {
+  content: attr(data-ordinal);
+}
+.workspace-root
+  .request-composer-question
+  [aria-checked="true"]
+  .question-choice-radio {
+  background: var(--action-primary);
+  color: var(--text-on-accent);
+}
+.workspace-root .request-composer-question .question-choice-hover-arrow {
+  display: inline-block;
+  flex: 0 0 16px;
+  margin-inline: 2px;
+  opacity: 0;
+}
+.workspace-root
+  .request-composer-question
+  .question-choice-option:is(:hover, :focus-visible:where([data-keyboard] *))
+  .question-choice-hover-arrow {
+  opacity: 1;
+}
+.workspace-root .request-composer-question .question-choice-checkbox {
+  order: 1;
+  flex-basis: 16px;
+  width: 16px;
+  height: 16px;
+}
+.workspace-root
+  .request-composer-question
+  .question-choice-copy
+  > .question-choice-description {
+  font-size: 12px;
+  line-height: 16px;
+}
+.workspace-root .request-composer-question .question-choice-submit:disabled {
+  opacity: 1;
+  background: var(--disabled-background);
+  color: var(--disabled-foreground);
+}

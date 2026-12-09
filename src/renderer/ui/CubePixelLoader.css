@@ -1,0 +1,64 @@
+/* Canonical 3×3 geometry; runtime loops the first design cycle continuously. */
+.cube-pixel-loader {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  box-sizing: border-box;
+  gap: 1.5px;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  flex: none;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+.cube-pixel-loader[data-size="sm"] {
+  width: 12px;
+  height: 12px;
+  padding: 1.5px;
+  gap: 1.125px;
+}
+.cube-pixel-loader > span {
+  border-radius: 0;
+  background: currentColor;
+  opacity: 0.15;
+}
+.cube-pixel-loader:is([data-cube-loader="drive"], [data-cube-loader="dots"])
+  > span {
+  animation: cube-pixel-drive 650ms ease-in-out var(--pixel-delay) infinite;
+}
+.cube-pixel-loader[data-cube-loader="orbit"] > span {
+  animation: cube-pixel-orbit 950ms ease-in-out var(--pixel-delay) infinite;
+}
+.cube-pixel-loader[data-cube-loader="orbit"] > span:nth-child(5) {
+  animation: none;
+  opacity: 0.07;
+}
+/* Both motions rise in 100ms and fade over 240ms; only cycle/delays differ. */
+@keyframes cube-pixel-drive {
+  0%,
+  52.3077%,
+  100% {
+    opacity: 0.15;
+  }
+  15.3846% {
+    opacity: 1;
+  }
+}
+@keyframes cube-pixel-orbit {
+  0%,
+  35.7895%,
+  100% {
+    opacity: 0.15;
+  }
+  10.5263% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube-pixel-loader[data-cube-loader] > span,
+  .cube-pixel-loader[data-cube-loader="orbit"] > span:nth-child(5) {
+    animation: none;
+    opacity: 0.15;
+  }
+}

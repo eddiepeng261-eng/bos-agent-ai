@@ -1,0 +1,228 @@
+.skills-import-container {
+  width: 100%;
+  padding: 16px;
+}
+
+.skills-import-dialog.modal__dialog {
+  --skills-line: var(--border-subtle);
+  --skills-text: var(--text-primary);
+  --skills-accent: var(--action-primary);
+  --skills-import-inset: clamp(14px, 4vw, 22px);
+  gap: 0;
+  width: min(100%, 568px);
+  max-width: none;
+  max-height: min(584px, 100%);
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--border-control);
+  background: var(--bg-surface);
+  color: var(--skills-text);
+}
+
+.skills-import-dialog .skills-import-header {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px var(--skills-import-inset) 14px;
+  border-bottom: 1px solid var(--skills-line);
+}
+
+.skills-import-heading {
+  min-width: 0;
+}
+
+.skills-import-heading .modal__heading {
+  margin: 0;
+  font: 600 18px / 26px var(--font-sans);
+}
+
+.skills-import-scope {
+  overflow: hidden;
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skills-import-close {
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--icon-default);
+  cursor: pointer;
+}
+
+.skills-import-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.skills-import-close:focus-visible:where([data-keyboard] *),
+.skills-scan-candidate input:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.skills-import-dialog .skills-scan-results {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  padding: 3px var(--skills-import-inset);
+  scrollbar-gutter: stable;
+}
+
+.skills-scan-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-scan-list > li + li {
+  border-top: 1px solid var(--skills-line);
+}
+
+.skills-scan-candidate {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  min-width: 0;
+  padding: 9px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.skills-scan-candidate:hover {
+  background: var(--bg-surface-secondary);
+}
+
+.skills-scan-candidate:has(input:checked) {
+  background: color-mix(in srgb, var(--text-accent) 8%, var(--bg-surface));
+}
+
+.skills-scan-candidate input {
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--action-primary);
+  cursor: inherit;
+}
+
+.skills-scan-candidate:has(input:disabled),
+.skills-import-dialog button:disabled {
+  cursor: not-allowed;
+}
+
+.skills-scan-candidate-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.skills-scan-candidate-copy > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skills-scan-candidate strong {
+  color: var(--skills-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.skills-scan-candidate-copy > span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.skills-scan-candidate small {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.skills-scan-results > p {
+  margin: 6px 0;
+  padding: 7px 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.skills-scan-results > p[role="alert"] {
+  border-radius: 8px;
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.skills-scan-results > .skills-scan-empty {
+  margin: 0;
+  padding: 22px 0;
+  font-size: 13px;
+}
+
+.skills-import-dialog .skills-import-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 12px var(--skills-import-inset);
+  border-top: 1px solid var(--skills-line);
+}
+
+.skills-import-mode-select,
+.skills-import-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.skills-import-mode-select {
+  color: var(--text-secondary);
+}
+
+.skills-import-mode-select .settings-select {
+  width: max-content;
+}
+
+.skills-import-mode-select .settings-select [data-slot="select-trigger"] {
+  min-height: 32px;
+  font-size: 12px;
+}
+
+.skills-import-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.skills-import-actions button {
+  min-height: 34px;
+  font-size: 12px;
+}
+
+.skills-import-actions button:disabled {
+  transform: none;
+  border-color: var(--skills-line);
+  background: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+  filter: none;
+  box-shadow: none;
+}

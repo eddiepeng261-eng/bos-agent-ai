@@ -1,0 +1,119 @@
+.settings-page:has(.model-connections-page) {
+  max-width: 880px;
+}
+.model-connections-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  margin-bottom: 32px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.model-connections-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 4px;
+  background: var(--bg-canvas);
+}
+.model-connections-empty h2,
+.model-connections-empty p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+.model-connections-empty h2 {
+  font-weight: 500;
+}
+.model-connections-empty p {
+  color: var(--text-muted);
+}
+html.dark .model-connections-empty img {
+  filter: invert(1);
+}
+
+.model-connections-page .settings-connections-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.model-connections-page .settings-connections-list > li + li {
+  border-top: 1px solid var(--cube-group-border, var(--border-subtle));
+}
+.model-connection-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 20px;
+  border: 1px solid var(--cube-group-border, var(--border-subtle));
+  border-radius: var(--cube-radius-group, 24px);
+  background: var(--settings-group-bg);
+}
+.model-connection-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 8px;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.model-connection-details dt {
+  white-space: nowrap;
+}
+.model-connection-details dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-connections-page .settings-notice {
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+}
+.model-connections-page .settings-notice p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.model-connections-page .settings-advanced {
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+@media (max-width: 600px) {
+  .settings-page:has(.model-connections-page) { padding: 0 20px 48px; }
+  .model-connection-row { gap: 12px; padding: 12px 16px; }
+}
+
+.model-connection-action-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.model-connection-identity { flex: 1; min-width: 0; }
+.model-connection-model { margin: 4px 0 0; font-size: 14px; line-height: 24px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model-connection-protocol, .model-connection-endpoint { margin: 4px 0 0; font-size: 12px; line-height: 16px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model-connection-status { flex: 0 1 180px; text-align: right; color: var(--text-muted); font-size: 14px; line-height: 24px; }
+.model-connection-status[data-status="configured"] { color: var(--status-success); }
+.model-connection-status[data-status="needs_reauth"], .model-connection-status[data-status="unavailable"] { color: var(--status-danger); }
+.model-connections-page .settings-action { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; }
+.model-connections-page .model-connections-footnote { padding: 0; border: 0; background: transparent; align-items: flex-start; border-radius: 0; margin-top: 32px; }
+.model-connections-footnote > [data-cube-icon="locked"] { display: none; }
+.model-connections-page .model-connections-footnote p { font-size: 14px; line-height: 20px; }
+@container (max-width: 600px) { .model-connection-status { flex-basis: auto; } }

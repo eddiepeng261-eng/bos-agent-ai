@@ -1,0 +1,1 @@
+Components adapted from https://github.com/DavidHDev/react-bits (GradientText / SplitText), retrieved 2026-10-12. See LICENSE.md. WelcomeHero uses the official GSAP SplitText mechanism with a shared entrance timeline instead of ScrollTrigger. Project adaptations: theme tokens, live reduced-motion preference, and restrained effects.

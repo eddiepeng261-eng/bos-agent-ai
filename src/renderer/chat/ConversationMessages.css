@@ -1,0 +1,351 @@
+@import "./cube-chat-messages.css";
+
+/* Cube AI message recipes. Local tokens leave the surrounding workspace intact. */
+.conversation-user-message,
+.conversation-assistant-message {
+  --conversation-foreground: var(--text-primary);
+  --conversation-muted: var(--text-muted);
+  --conversation-border: var(--border-subtle-default);
+  --conversation-surface: light-dark(#f0f0f5, var(--bg-subtle));
+  color: var(--conversation-foreground);
+}
+.conversation-user-message {
+  --conversation-surface: var(--surface-accent-secondary);
+  margin-bottom: 8px;
+}
+.conversation-user-content {
+  border: 0;
+  border-radius: 16px;
+  padding: 8px 16px;
+  background: var(--conversation-surface);
+  color: var(--conversation-foreground);
+  font-size: 14px;
+  line-height: 22.75px;
+  box-shadow: none;
+}
+.conversation-user-content .markdown-content {
+  color: inherit;
+  line-height: inherit;
+}
+.conversation-user-content .markdown-paragraph {
+  white-space: pre-wrap;
+}
+/* Hard breaks already emit a newline, which pre-wrap displays. */
+.conversation-user-content .markdown-paragraph br {
+  display: none;
+}
+/* Contained code and tables have no shrink-to-fit intrinsic width. */
+.conversation-user-content:has(.markdown-code-block, .markdown-table-wrap) {
+  width: 100%;
+}
+/* 用户消息默认收起：内容超过上限截断，超出时渐隐并交由用户手动展开。 */
+.conversation-user-content-clamp.is-collapsed {
+  max-height: 320px;
+  overflow: hidden;
+}
+.conversation-user-content-clamp.is-faded {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent 100%);
+}
+.conversation-user-content-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--conversation-muted, var(--muted));
+}
+.conversation-user-content-toggle:hover {
+  color: var(--conversation-foreground, var(--foreground));
+}
+/* CubeIcon has no chevron-up; the expanded state flips the same chevron. */
+.conversation-user-content-toggle.is-expanded .cube-icon {
+  transform: rotate(180deg);
+}
+.conversation-assistant-message {
+  padding-block: 8px;
+  margin-bottom: 8px;
+}
+.conversation-assistant-message > .w-full {
+  padding: 0;
+}
+.conversation-message-meta {
+  min-height: 32px;
+  margin-top: 8px;
+  color: var(--conversation-muted);
+}
+.conversation-message-action,
+.markdown-code-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-width: 0;
+  min-height: 0;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--conversation-muted, var(--muted));
+  cursor: pointer;
+}
+.conversation-message-action:hover,
+.markdown-code-copy:hover {
+  background: var(--default-hover);
+  color: var(--conversation-foreground, var(--foreground));
+}
+.conversation-message-time {
+  cursor: default;
+  padding-inline: 8px;
+  border-inline-start: 1px solid var(--conversation-border);
+  white-space: nowrap;
+}
+/* Own messages keep the action group at the bubble's right edge. */
+.conversation-message-meta-end .conversation-message-time {
+  border-inline-start: 0;
+  border-inline-end: 1px solid var(--conversation-border);
+}
+.conversation-message-meta [data-testid="doctor-feedback-here"] {
+  color: var(--conversation-muted);
+}
+.conversation-message-meta [data-testid="doctor-feedback-here"] > svg {
+  width: 16px;
+  height: 16px;
+}
+.conversation-message-action:focus-visible:where([data-keyboard] *),
+.markdown-code-copy:focus-visible:where([data-keyboard] *),
+.conversation-tool-trigger:focus-visible:where([data-keyboard] *),
+.thinking-row-header:focus-visible:where([data-keyboard] *),
+.process-summary-row:focus-visible:where([data-keyboard] *),
+.conversation-tool-data > summary:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.conversation-icon {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+.conversation-icon-copy {
+  mask-image: url("../assets/cube-icons/copy.svg");
+}
+.conversation-icon-check {
+  mask-image: url("../assets/cube-icons/check.svg");
+}
+.transcript-disclosure-body {
+  min-width: 0;
+}
+.conversation-process {
+  border-radius: 12px;
+}
+.process-summary-row,
+.thinking-row-header,
+.thinking-row-compact {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--conversation-muted, var(--muted));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  list-style: none;
+  text-align: left;
+  user-select: none;
+}
+.process-summary-row,
+.thinking-row-header {
+  cursor: pointer;
+}
+.process-summary-row:hover,
+.thinking-row-header:hover {
+  background: var(--default-hover);
+  color: var(--conversation-foreground, var(--foreground));
+}
+.process-summary-row::-webkit-details-marker,
+.thinking-row-header::-webkit-details-marker,
+.process-summary-row::marker,
+.thinking-row-header::marker {
+  display: none;
+  content: "";
+}
+.conversation-process > .transcript-disclosure-body {
+  padding-top: 10px;
+}
+.thinking-row {
+  min-width: 0;
+  margin-block: 4px;
+}
+.thinking-row-header {
+  width: 100%;
+  outline: none;
+}
+.thinking-row-icon {
+  flex: none;
+  color: var(--conversation-muted, var(--muted));
+}
+.thinking-row-name {
+  flex: none;
+}
+.thinking-row-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--conversation-muted, var(--muted));
+  font-size: 12px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thinking-row-caret {
+  flex: none;
+  transition: transform 150ms ease-out;
+}
+.thinking-row[open] > .thinking-row-header > .thinking-row-caret {
+  transform: rotate(90deg);
+}
+.thinking-row-body {
+  position: relative;
+  margin-top: 10px;
+  padding-left: 26px;
+}
+.thinking-row-body::before {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--conversation-muted, var(--muted));
+  content: "";
+}
+.conversation-model-waiting {
+  min-height: 21px;
+  line-height: 21px;
+}
+.conversation-tool {
+  margin-block: 8px;
+  border: 1px solid var(--conversation-border, var(--border));
+  border-radius: 12px;
+  color: var(--conversation-foreground, var(--foreground));
+  font-size: 14px;
+  line-height: 21px;
+}
+.conversation-tool-trigger {
+  width: 100%;
+  min-height: 48px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  color: inherit;
+}
+.conversation-tool-trigger:hover {
+  background: var(--default-hover);
+}
+.conversation-tool[data-status="pending"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.conversation-tool[data-status="error"] {
+  border-color: color-mix(
+    in srgb,
+    var(--danger) 45%,
+    var(--conversation-border, var(--border))
+  );
+}
+.conversation-tool-content {
+  padding: 12px 14px;
+  border-top: 1px solid var(--conversation-border, var(--border));
+  font-size: 12px;
+  line-height: 20px;
+}
+.conversation-tool-output,
+.conversation-tool-data > pre {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 0 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--conversation-surface, var(--bg-subtle));
+  color: var(--conversation-foreground, var(--foreground));
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.conversation-tool-data > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding-block: 4px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.conversation-tool-data-caret {
+  flex: none;
+  transition: transform 150ms ease-out;
+}
+.conversation-tool-data[open] > summary > .conversation-tool-data-caret {
+  transform: rotate(90deg);
+}
+.conversation-tool[data-status="error"] .conversation-tool-status {
+  color: var(--status-danger);
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking-row-caret,
+  .conversation-process-caret,
+  .conversation-tool-data-caret {
+    transition: none;
+  }
+}
+
+.process-narration-summary {
+  display: flex;
+  min-width: 0;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.process-narration-summary::-webkit-details-marker {
+  display: none;
+}
+.process-narration-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.process-narration-caret {
+  order: -1;
+}
+.process-narration-summary:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.process-narration[open] > summary > .process-narration-caret {
+  transform: rotate(90deg);
+}
+.process-narration-body {
+  padding: 8px 0 12px 18px;
+}

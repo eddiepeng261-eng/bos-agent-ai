@@ -1,0 +1,51 @@
+/* Active labels share Cube ink tokens; no layout or execution state is owned here. */
+.workspace-root .work-current-action {
+  color: var(--text-muted);
+  -webkit-text-fill-color: var(--text-muted);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .workspace-root .work-current-action {
+    background-image: linear-gradient(90deg,
+      var(--text-muted) 35%,
+      var(--text-primary) 50%,
+      var(--text-muted) 65%);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: work-text-shimmer 1.4s linear infinite;
+  }
+}
+@keyframes work-text-shimmer {
+  from { background-position: 100% 50%; }
+  to { background-position: -100% 50%; }
+}
+/* Decorative header stars are omitted; tool type and status icons stay meaningful. */
+.workspace-root .workspace-canvas .thinking-row-icon { display: none; }
+.workspace-root .workspace-canvas :is(.conversation-tool-name, .thinking-row-name) {
+  color: var(--text-secondary);
+}
+.workspace-root .workspace-canvas :is(.conversation-tool-trigger, .process-summary-row, .thinking-row-header, .process-narration-summary):is(:hover, :focus-visible:where([data-keyboard] *)) {
+  background: transparent;
+  color: var(--text-primary);
+}
+.workspace-root .workspace-canvas :is(.conversation-tool-trigger, .thinking-row-header):is(:hover, :focus-visible:where([data-keyboard] *)) :is(.conversation-tool-name, .conversation-tool-summary, .thinking-row-name, .thinking-row-summary) {
+  color: var(--text-primary);
+}
+/* Disclosure arrows follow the text rather than occupying the full row's far edge. */
+.workspace-root .workspace-canvas :is(.conversation-tool-summary, .thinking-row-summary) { flex: 0 1 auto; }
+.workspace-root .workspace-canvas .conversation-tool-summary:empty { display: none; }
+.workspace-root .workspace-canvas .conversation-tool-trigger > .conversation-tool-caret { order: 4; margin-left: 0; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .workspace-root .work-current-action {
+    animation: none;
+    background-image: none;
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+  }
+}
+
+/* Both business adapters share the same quiet process disclosure surface. */
+.workspace-root .process-summary-row { background: transparent; padding-inline: 0; }
+.workspace-root .process-summary-row:is(:hover, :focus-visible:where([data-keyboard] *)) { background: transparent; color: var(--text-primary); }

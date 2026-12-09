@@ -1,0 +1,546 @@
+{
+  "medium": {
+    "pixels": [
+      {
+        "id": "27234:13747",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.30898
+      },
+      {
+        "id": "27234:13748",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13749",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13750",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13751",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13752",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13753",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13754",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13755",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13756",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13757",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13758",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      }
+    ]
+  },
+  "off": {
+    "pixels": [
+      {
+        "id": "27234:13865",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.30898
+      },
+      {
+        "id": "27234:13866",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      }
+    ]
+  },
+  "minimal": {
+    "pixels": [
+      {
+        "id": "27234:13881",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.30898
+      },
+      {
+        "id": "27234:13882",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13883",
+        "top": 22.75,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:13884",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13885",
+        "top": 22.75,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      }
+    ]
+  },
+  "low": {
+    "pixels": [
+      {
+        "id": "27234:13931",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.30898
+      },
+      {
+        "id": "27234:13932",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13933",
+        "top": 1.75,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:13934",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13935",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13936",
+        "top": 17.5,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:13937",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:13938",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:13939",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      }
+    ]
+  },
+  "high": {
+    "pixels": [
+      {
+        "id": "27234:14017",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.30898
+      },
+      {
+        "id": "27234:14018",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14019",
+        "top": 17.5,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14020",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14021",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14022",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14023",
+        "top": 22.75,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14024",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14025",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14026",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14027",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14028",
+        "top": 12.25,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14029",
+        "top": 22.75,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14030",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14031",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      }
+    ]
+  },
+  "xhigh": {
+    "pixels": [
+      {
+        "id": "27234:14171",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.30898
+      },
+      {
+        "id": "27234:14172",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14173",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14174",
+        "top": 17.5,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14175",
+        "top": 1.75,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14176",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14177",
+        "top": 12.25,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14178",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14179",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14180",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14181",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14182",
+        "top": 17.5,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14183",
+        "top": 1.75,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14184",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14185",
+        "top": 12.25,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14186",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14187",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14188",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14189",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      }
+    ]
+  },
+  "max": {
+    "pixels": [
+      {
+        "id": "27234:14359",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.30898
+      },
+      {
+        "id": "27234:14360",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14361",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14362",
+        "top": 17.5,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14363",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14364",
+        "top": 1.75,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14365",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14366",
+        "top": 12.25,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14367",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14368",
+        "top": 22.75,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14369",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14370",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14371",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14372",
+        "top": 17.5,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14373",
+        "top": 22.75,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14374",
+        "top": 1.75,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14375",
+        "top": 7,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14376",
+        "top": 12.25,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14377",
+        "top": 17.5,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14378",
+        "top": 22.75,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      },
+      {
+        "id": "27234:14379",
+        "top": 1.75,
+        "color": "#eff6ff",
+        "opacity": 0.34
+      },
+      {
+        "id": "27234:14380",
+        "top": 7,
+        "color": "#dbeafe",
+        "opacity": 0.395
+      },
+      {
+        "id": "27234:14381",
+        "top": 12.25,
+        "color": "#eff6ff",
+        "opacity": 0.45
+      },
+      {
+        "id": "27234:14382",
+        "top": 17.5,
+        "color": "#dbeafe",
+        "opacity": 0.505
+      }
+    ]
+  }
+}

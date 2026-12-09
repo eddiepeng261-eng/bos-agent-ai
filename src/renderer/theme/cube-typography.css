@@ -1,0 +1,108 @@
+/* Cube approved reading roles. Actions, controls, code and headings retain
+ * their separate recipes; no blanket font override on message descendants. */
+.workspace-root .workspace-canvas :is(.conversation-answer-text, .work-reply-content, .thinking-row-body, .process-narration-body, .process-narration-plain) > .markdown-content {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.workspace-root .workspace-sidebar :is(.workspace-navigation > button, .workspace-sidebar-footer > button, .workspace-mode-switch > button, .workspace-project-row > button:first-child, .workspace-session-row > button:not([aria-haspopup="menu"]), [data-chat-session] > button:not([aria-haspopup="menu"]), [data-chat-group] > .group > button:not([aria-haspopup="menu"]), .workspace-sections h2),
+.settings-shell .settings-sidebar :is(nav button, .settings-back) {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+}
+/* 24px text + 4px top/bottom retains the existing 32px navigation row. */
+.workspace-root .workspace-sidebar :is(.workspace-navigation > button, .workspace-sidebar-footer > button),
+.settings-shell .settings-sidebar :is(nav button, .settings-back) {
+  padding-block: 4px;
+}
+/* A disclosure label must not be smaller than the prose it introduces. */
+.workspace-root .workspace-canvas .conversation-process > .process-summary-row,
+.workspace-root .workspace-canvas .conversation-process :is(.thinking-row-name, .process-narration-title) {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  color: var(--text-secondary);
+}
+/* Neutral plaintext evidence shares its parent action's ink.
+ * Syntax-highlighted code and error/approval colors keep their own semantics. */
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"][data-language="plaintext"][data-tone="neutral"] :is(.markdown-code-pre, .markdown-code-highlight) {
+  color: var(--text-secondary);
+}
+/* Terminal tool payloads share a compact monospace scale, including code. */
+.workspace-root .workspace-canvas .conversation-process .markdown-code-block[data-surface="tool"] :is(.markdown-code-pre, .markdown-code-highlight) {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.workspace-root .workspace-canvas .conversation-process > .process-summary-row > span:first-child {
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+/* Preserve readable evidence contrast on the filled tool surface, while its
+ * parent action uses the same semantic ink rather than being visually weaker. */
+.workspace-root .workspace-canvas .conversation-tool.work-disclosure .conversation-tool-trigger,
+.workspace-root .workspace-canvas .conversation-tool.work-disclosure .conversation-tool-trigger :is(.conversation-tool-name:not(.work-current-action), .conversation-tool-summary) {
+  color: var(--text-secondary);
+}
+
+/* Process hierarchy uses the existing Time spent ink, including groups beside
+ * a collapsed root. Prose, terminal output and semantic errors are separate. */
+.workspace-root .workspace-canvas .conversation-process > .process-summary-row :is(.process-action-summary, .work-activity-totals) {
+  color: var(--text-secondary);
+}
+.workspace-root .workspace-canvas .work-tool-group .process-tool-group-label > .cube-icon {
+  color: var(--text-muted);
+}
+
+/* Keep the existing running shimmer, with the same base ink as settled rows. */
+.workspace-root .workspace-canvas :is(.conversation-tool-trigger > .conversation-tool-name, .conversation-process > .process-summary-row > span).work-current-action {
+  color: var(--text-secondary);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .workspace-root .workspace-canvas :is(.conversation-tool-trigger > .conversation-tool-name, .conversation-process > .process-summary-row > span).work-current-action {
+    background-image: linear-gradient(90deg, var(--text-secondary) 35%, var(--text-primary) 50%, var(--text-secondary) 65%);
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .workspace-root .workspace-canvas :is(.conversation-tool-trigger > .conversation-tool-name, .conversation-process > .process-summary-row > span).work-current-action {
+    background-image: none;
+    -webkit-text-fill-color: var(--text-secondary);
+  }
+}
+
+/* Root summary metadata shares its heading scale. */
+.workspace-root .workspace-canvas .conversation-process > .process-summary-row :is(
+  .process-action-summary, .process-summary-trailing,
+  .work-activity-totals
+) {
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* Process rows share one reading scale; terminal evidence and code keep theirs. */
+.workspace-root .workspace-canvas .conversation-process :is(
+  .process-summary-row, .conversation-tool-trigger, .thinking-row-header,
+  .thinking-row-compact, .process-narration-summary, .work-activity-behavior
+),
+.workspace-root .workspace-canvas .conversation-process :is(
+  .process-summary-row, .conversation-tool-trigger, .thinking-row-header,
+  .thinking-row-compact, .process-narration-summary, .work-activity-behavior
+) :where(span) {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.workspace-root .workspace-canvas .conversation-process .process-summary-trailing :is(.work-activity-totals, .work-roll) {
+  height: 26px;
+  min-height: 26px;
+  line-height: 26px;
+}
+.workspace-root .workspace-canvas .conversation-process .work-activity-behavior,
+.workspace-root .workspace-canvas .conversation-process .work-activity-behavior .work-roll {
+  height: 26px;
+}

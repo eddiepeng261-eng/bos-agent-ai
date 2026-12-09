@@ -1,0 +1,339 @@
+/* Work-only Figma 26403:73772, 26403:73794 and 24518:6464. Chat retains its recipe. */
+.model-picker .work-model-picker-trigger.button {
+  height: 32px;
+  min-height: 32px;
+  min-width: 0;
+  gap: 4px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--text-primary);
+  font: 400 14px/20px var(--font-sans);
+}
+.model-picker .work-model-picker-trigger.button:hover,
+.model-picker .work-model-picker-trigger.button[data-hovered="true"] {
+  background: var(--bg-hover);
+}
+.model-picker .work-model-picker-trigger .model-picker-value {
+  gap: 6px;
+}
+.work-model-picker-level {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--icon-default);
+}
+.bos-context-menu.model-picker-popover.work-model-picker {
+  --menu-background: var(--overlay);
+  --menu-text: var(--text-primary);
+  --menu-muted: var(--icon-default);
+  --menu-hover: var(--bg-surface-secondary);
+  width: min(320px, calc(100vw - 24px));
+  padding: 16px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--border-subtle-default), 0 8px 24px -4px var(--cube-overlay-shadow);
+}
+.work-model-picker .model-picker-effort-panel {
+  gap: 12px;
+  align-items: center;
+}
+.work-model-picker .model-picker-effort-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(100% - 64px);
+  padding: 4px 12px;
+  gap: 0;
+  border-radius: 12px;
+  background: var(--bg-surface-secondary);
+}
+.work-model-picker .model-picker-effort-heading {
+  display: block;
+  min-height: 28px;
+  color: var(--action-primary);
+  font-size: 16px;
+  line-height: 28px;
+}
+.work-model-picker .model-picker-reset.button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-primary);
+}
+.work-model-picker .model-picker-model-link.button {
+  width: auto;
+  max-width: 100%;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--icon-default);
+}
+.work-model-picker .model-picker-icon-model-chevron {
+  transform: none;
+}
+.work-model-picker .model-picker-slider .model-picker-slider-track {
+  height: 20px;
+  /* Cube's 24px thumb sits 2px inside the filled capsule at both ends. */
+  border-inline-width: 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+}
+.work-model-picker
+  .model-picker-slider[data-orientation="horizontal"]
+  .model-picker-slider-fill {
+  left: -14px !important;
+  padding-right: 28px;
+  top: 0;
+  bottom: 0;
+  height: 20px;
+  border-radius: 20px;
+  background: var(--action-primary);
+}
+.work-model-picker
+  .model-picker-slider[data-orientation="horizontal"]
+  .model-picker-slider-thumb {
+  width: 24px;
+  height: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--text-on-accent);
+}
+.work-model-picker-range {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--icon-default);
+  font-size: 12px;
+  line-height: 15px;
+}
+.bos-context-menu.work-model-picker.model-picker-models {
+  padding: 8px;
+  overflow-y: auto;
+}
+.work-model-picker-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.work-model-picker-search {
+  width: 100%;
+}
+.work-model-picker-search .work-model-picker-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+.work-model-picker-search .search-field__input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--text-primary);
+  font: 400 13px/18px var(--font-sans);
+}
+.work-model-picker-search .search-field__input::placeholder {
+  color: var(--field-placeholder);
+}
+.work-model-picker-search[data-disabled="true"] {
+  opacity: 0.5;
+}
+.work-model-picker-clear.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  margin: -8px -12px -8px 0;
+  padding: 6.6667px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.work-model-picker-divider {
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--border-subtle);
+}
+.work-model-picker-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  max-height: min(272px, max(80px, calc(100vh - 200px)));
+  overflow: auto;
+}
+.work-model-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  outline: none;
+  overflow: visible;
+}
+.work-model-picker-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+}
+.work-model-picker-group-label {
+  padding: 8px 12px 4px;
+  color: var(--icon-default);
+  font-size: 12px;
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+.work-model-picker-option.bos-context-menu-item {
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.work-model-picker-option[data-selected="true"] {
+  background: var(--bg-surface-secondary);
+  font-weight: 500;
+}
+.work-model-picker-option:is([data-hovered], [data-focused]:where([data-keyboard] *)) {
+  background: var(--bg-surface-secondary);
+}
+.work-model-picker-option[data-focus-visible="true"]:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.work-model-picker-option-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.work-model-picker-retained {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--icon-default);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.work-model-picker-option[data-disabled="true"] {
+  /* Only the model label/check are disabled colors; keep the retained explanation readable. */
+  opacity: 1;
+  color: var(--disabled-foreground);
+  cursor: not-allowed;
+}
+.work-model-picker-option[data-disabled="true"] .model-picker-icon {
+  opacity: 0.25;
+}
+.work-model-picker-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+.work-model-picker-notice strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.work-model-picker-notice > span {
+  font-size: 12px;
+  line-height: 15px;
+}
+.work-model-picker-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+}
+.work-model-picker-empty strong {
+  font-weight: 500;
+}
+.work-model-picker-empty > span {
+  color: var(--icon-default);
+}
+.work-model-picker-clear-text.button {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+.work-model-picker-manage.button {
+  justify-content: flex-start;
+  width: 100%;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+}
+.work-model-picker-manage.button:is(:hover, [data-hovered]) {
+  background: var(--bg-hover);
+}
+@container workspace-composer (max-width: 560px) {
+  .workspace-composer .composer-model .work-model-picker-trigger.button {
+    padding: 0;
+    gap: 4px;
+  }
+}
+
+/* Frozen Cube icon bindings. Keep original SVG paths/geometry and Chat's filter. */
+html.dark .model-picker-icon.model-picker-icon-work {
+  filter: brightness(0) invert(0.980392);
+}
+html.dark
+  .model-picker-icon-work.model-picker-icon-search {
+  filter: brightness(0) invert(0.639216);
+}
+html.dark
+  .model-picker-icon-work:is(
+    .model-picker-icon-clear,
+    .model-picker-icon-chevron-down
+  ) {
+  filter: brightness(0) invert(0.608459);
+}

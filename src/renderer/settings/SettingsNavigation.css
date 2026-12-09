@@ -1,0 +1,100 @@
+.settings-sidebar {
+  --navigation-item-selected: var(--surface-primary-selected);
+  --cube-navigation-hover: var(--surface-primary-selected);
+  --cube-navigation-pressed: var(--surface-primary-selected);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 0 8px 12px;
+  background: var(--navigation-background);
+  border-right: 1px solid var(--cube-border-primary, var(--border-subtle));
+  overflow: hidden;
+}
+.settings-sidebar-top {
+  height: 40px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
+}
+.settings-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.settings-sidebar button:hover {
+  background: var(--cube-navigation-hover, var(--bg-hover));
+}
+.settings-sidebar button:active {
+  background: var(--cube-navigation-pressed, var(--bg-hover));
+}
+.settings-sidebar button[aria-current="page"] {
+  background: var(--navigation-item-selected, var(--bg-selected));
+  font-weight: 400;
+}
+.settings-sidebar .settings-collapse {
+  padding: 6px;
+}
+.settings-back {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+.settings-sidebar nav {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.settings-sidebar nav button {
+  width: 100%;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.settings-nav-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-nav-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.settings-sidebar-legacy {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 8px;
+  margin-top: 14px;
+}
+
+.settings-expand:hover { background: var(--default-hover); }
+.settings-expand:active { background: var(--cube-navigation-pressed); }
+.settings-sidebar nav button > :first-child { flex: 0 0 16px; width: 16px; height: 16px; }
+
+/* Preserve the inspected Light divider. */
+:root:not(.dark):not([data-theme="dark"]) .settings-sidebar {
+  border-right-color: var(--border-subtle-default);
+}
+
+.settings-sidebar button[aria-current="page"]:hover {
+  background: var(--navigation-item-selected);
+}

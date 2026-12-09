@@ -1,0 +1,343 @@
+/* Dense LLM content: keep each Markdown block readable without allowing wide
+ * tables or code to change the conversation column's width. */
+.markdown-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--conversation-foreground, var(--foreground));
+  font-size: 14px;
+  line-height: 21px;
+}
+.workspace-root .markdown-content {
+  font-family: var(--font-sans);
+}
+.markdown-content-accent {
+  color: light-dark(#111, var(--text-primary));
+}
+.markdown-paragraph {
+  margin: 0 0 12px;
+}
+.markdown-paragraph:last-child {
+  margin-bottom: 0;
+}
+.markdown-heading {
+  margin: 20px 0 8px;
+  color: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+.markdown-heading:first-child {
+  margin-top: 0;
+}
+.markdown-h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.markdown-h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.markdown-h3 {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.markdown-h4,
+.markdown-h5,
+.markdown-h6 {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.markdown-strong {
+  color: inherit;
+  font-weight: 600;
+}
+.markdown-list {
+  margin: 12px 0;
+  padding-left: 22px;
+  line-height: inherit;
+}
+.markdown-list-ul {
+  list-style: disc;
+}
+.markdown-list-ol {
+  list-style: decimal;
+  padding-inline-start: 4ch;
+}
+.markdown-list-item {
+  margin: 4px 0;
+  padding-left: 2px;
+}
+.markdown-list-item:has(.markdown-task-list) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  list-style: none;
+  padding-left: 0;
+}
+.markdown-task-list {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  accent-color: var(--accent);
+}
+.markdown-list-item > .markdown-paragraph {
+  margin: 6px 0;
+}
+.markdown-list-item > :first-child {
+  margin-top: 0;
+}
+.markdown-list-item > :last-child {
+  margin-bottom: 0;
+}
+.markdown-list .markdown-list {
+  margin: 4px 0;
+}
+.markdown-blockquote {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--border);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--default) 55%, transparent);
+  color: var(--muted);
+}
+.markdown-blockquote-accent {
+  border-left-color: light-dark(rgb(17 17 17 / 0.35), var(--border-subtle));
+  color: light-dark(rgb(17 17 17 / 0.78), var(--text-primary));
+  background: light-dark(rgb(0 0 0 / 0.04), var(--bg-subtle));
+}
+.markdown-blockquote p:last-child {
+  margin-bottom: 0;
+}
+.markdown-rule {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.markdown-code-inline {
+  border-radius: 5px;
+  padding: 2px 5px;
+  font:
+    0.86em/1.35 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace;
+}
+.markdown-code-inline-muted {
+  background: var(--default);
+  color: var(--foreground);
+}
+.markdown-code-inline-accent {
+  background: light-dark(rgb(0 0 0 / 0.1), var(--bg-subtle));
+  color: light-dark(#111, var(--text-primary));
+}
+.markdown-file-reference {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  text-align: inherit;
+}
+.markdown-file-reference:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown-content-accent .markdown-file-reference {
+  color: inherit;
+}
+/* Cube CodeBlock 23479:1121. Shared by Work and Chat. */
+.markdown-code-block {
+  --surface-primary: #ffffff;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  margin: 12px 0;
+  border: 1px solid var(--border-subtle-default);
+  border-radius: var(--radius-xl);
+  background: var(--surface-primary, var(--surface));
+  color: var(--foreground);
+  contain: inline-size;
+}
+html.dark .markdown-code-block { --surface-primary: #202020; }
+.markdown-code-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 8px 8px 8px 16px;
+}
+.markdown-code-head + .markdown-code-pre { padding-top: 0; }
+.markdown-code-language {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.markdown-code-head .markdown-code-copy {
+  width: 24px;
+  height: 24px;
+  color: var(--foreground);
+}
+.markdown-code-head .conversation-icon-code {
+  mask-image: url("../assets/code-block/code.svg");
+}
+.markdown-code-head .conversation-icon-curly-brackets {
+  mask-image: url("../assets/code-block/curly-brackets.svg");
+}
+.markdown-code-head .conversation-icon-terminal-line {
+  mask-image: url("../assets/code-block/terminal-line.svg");
+}
+.markdown-code-head .conversation-icon-copy {
+  mask-image: url("../assets/code-block/copy.svg");
+}
+.markdown-code-head .conversation-icon-check {
+  mask-image: url("../assets/code-block/check.svg");
+}
+.markdown-code-pre {
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(480px, 55vh);
+  margin: 0;
+  overflow: auto;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.markdown-code-pre code {
+  display: block;
+  min-width: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+/* Syntax colors are Theme aliases; typography remains unchanged. */
+.markdown-code-highlight span {
+  color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+.markdown-table-wrap {
+  max-width: 100%;
+  margin: 12px 0;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  contain: inline-size;
+  overflow-anchor: none;
+}
+.markdown-table-wrap:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.markdown-table {
+  min-width: 100%;
+  width: max-content;
+  border-collapse: collapse;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+.markdown-table-cell {
+  min-width: 120px;
+  max-width: 360px;
+  border: 0;
+  border-bottom: 1px solid var(--separator);
+  background: transparent;
+  padding: 8px 12px;
+  vertical-align: top;
+  text-align: inherit;
+}
+.markdown-table-header {
+  background: transparent;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.markdown-table-body .markdown-table-row:last-child .markdown-table-cell {
+  border-bottom: 0;
+}
+.markdown-content.thinking-prose {
+  color: var(--conversation-muted, var(--muted));
+  font-size: 14px;
+  line-height: 21px;
+}
+.markdown-content.thinking-prose .markdown-paragraph {
+  margin-bottom: 10px;
+}
+.markdown-content > :first-child {
+  margin-top: 0;
+}
+.markdown-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Figma Theme syntax aliases, 2026-11-11. Resolved existing Base values:
+ * violet / green / blue / Cube orange, 700 Light and 300 Dark.
+ * These are exports of Base aliases, not additions to the Base palette. */
+:root,
+html.light,
+html[data-theme="light"] {
+  --syntax-keyword: #6d28d9;
+  --syntax-string: #15803d;
+  --syntax-function: #1d4ed8;
+  --syntax-literal: #9d6000;
+}
+html.dark{
+  --syntax-keyword: #c4b5fd;
+  --syntax-string: #86efac;
+  --syntax-function: #93c5fd;
+  --syntax-literal: #ffb45e;
+}
+.markdown-code-highlight :is(.hljs-keyword, .hljs-type, .hljs-selector-tag) {
+  color: var(--syntax-keyword);
+}
+.markdown-code-highlight :is(.hljs-string, .hljs-regexp) {
+  color: var(--syntax-string);
+}
+.markdown-code-highlight
+  :is(
+    .hljs-title,
+    .hljs-name,
+    .hljs-attr,
+    .hljs-selector-class,
+    .hljs-built_in
+  ) {
+  color: var(--syntax-function);
+}
+.markdown-code-highlight :is(.hljs-number, .hljs-literal, .hljs-symbol) {
+  color: var(--syntax-literal);
+}
+.markdown-code-highlight :is(.hljs-comment, .hljs-doctag) {
+  color: var(--text-secondary);
+}
+.markdown-code-highlight .hljs-subst {
+  color: var(--foreground);
+}
+
+.markdown-code-block[data-surface="tool"] .markdown-code-pre {
+  max-height: min(340px, 55vh);
+}

@@ -1,0 +1,60 @@
+.about-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.about-page-content .settings-section {
+  margin: 0;
+}
+.about-brand .settings-row-label {
+  font-weight: 500;
+  font-size: 14px;
+}
+.about-version {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.about-page footer {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.about-check-button,
+.privacy-browser-button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  padding: 3px 8px;
+  min-height: 24px;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+.about-check-button:disabled,
+.privacy-browser-button:disabled {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+.about-update-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.about-page-content .about-check-button {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.about-page-content .settings-intro {
+  margin-bottom: 0;
+}

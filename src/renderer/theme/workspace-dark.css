@@ -1,0 +1,128 @@
+/* Legacy vector compatibility for controls not yet migrated to Cube exports.
+ * Colors and surfaces now inherit the shared semantic theme. */
+/* Use the exported dark vectors at the existing icons' native dimensions.
+ * Attribute matching also follows Work/Chat's dynamic icon selection.
+ */
+html.dark
+  .workspace-root
+  img[src$="/collapse.svg"] {
+  content: url("/assets/workspace/dark/collapse.svg");
+}
+html.dark
+  .workspace-root
+  img[src$="/search.svg"] {
+  content: url("/assets/workspace/dark/search.svg");
+}
+html.dark .workspace-root img[src$="/chat.svg"] {
+  content: url("/assets/workspace/dark/chat.svg");
+  width: 18px !important;
+  height: 18px !important;
+}
+html.dark
+  .workspace-root
+  img[src$="/newTask.svg"] {
+  content: url("/assets/workspace/dark/newTask.svg");
+}
+html.dark
+  .workspace-root
+  img[src$="/scheduled.svg"] {
+  content: url("/assets/workspace/dark/scheduled.svg");
+}
+html.dark
+  .workspace-root
+  img[src$="/folderOpen.svg"] {
+  content: url("/assets/workspace/dark/folderOpen.svg");
+}
+html.dark
+  .workspace-root
+  img[src$="/folder.svg"] {
+  content: url("/assets/workspace/dark/folder.svg");
+}
+html.dark
+  .workspace-root
+  img[src$="/mobile.svg"] {
+  content: url("/assets/workspace/dark/mobile.svg");
+}
+html.dark
+  .workspace-root
+  img[src$="/settings.svg"] {
+  content: url("/assets/workspace/dark/settings.svg");
+}
+html.dark
+  :is(.workspace-composer, .chat-composer)
+  img[src$="/attachment.svg"] {
+  content: url("/assets/workspace/dark/attachment.svg");
+}
+html.dark
+  .workspace-composer
+  img[src$="/approval.svg"] {
+  content: url("/assets/workspace/dark/approval.svg");
+}
+html.dark
+  :is(.workspace-composer, .chat-composer)
+  img[src$="/chevron.svg"] {
+  content: url("/assets/workspace/dark/chevron.svg");
+}
+html.dark
+  :is(.workspace-composer, .chat-composer)
+  img[src$="/send.svg"] {
+  content: url("/assets/workspace/dark/send.svg");
+}
+html.dark
+  .workspace-composer
+  img[src$="/composerFolder.svg"] {
+  content: url("/assets/workspace/dark/composerFolder.svg");
+}
+html.dark
+  .workspace-root
+  .workspace-mode-switch
+  > button[aria-pressed="true"]
+  img[src$="/work.svg"] {
+  content: url("/assets/workspace/dark/work.svg");
+  filter: none;
+}
+html.dark
+  .workspace-root
+  .workspace-mode-switch
+  > button[aria-pressed="true"]
+  img[src$="/chat.svg"] {
+  content: url("/assets/workspace/dark/chat-active.svg");
+}
+html.dark
+  .workspace-root
+  .design-icon:is(
+    [src$="/collapse.svg"],
+    [src$="/search.svg"],
+    [src$="/chat.svg"],
+    [src$="/newTask.svg"],
+    [src$="/scheduled.svg"],
+    [src$="/folderOpen.svg"],
+    [src$="/folder.svg"],
+    [src$="/mobile.svg"],
+    [src$="/settings.svg"],
+    [src$="/attachment.svg"],
+    [src$="/approval.svg"],
+    [src$="/chevron.svg"],
+    [src$="/composerFolder.svg"]
+  ) {
+  filter: none;
+}
+html.dark
+  .workspace-root
+  .workspace-mode-switch
+  > button[aria-pressed="true"]
+  .design-icon {
+  filter: none;
+}
+html.dark
+  .workspace-root
+  img[src$="/workNormal.svg"] {
+  filter: brightness(0) invert(0.769);
+}
+
+/* Preserve system visibility rather than brand color in forced-color mode. */
+@media (forced-colors: active) {
+  .panel-resizer:is(:hover, :focus-visible:where([data-keyboard] *), .is-dragging)::after {
+    background: Highlight;
+  }
+}

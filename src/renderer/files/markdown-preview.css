@@ -1,0 +1,198 @@
+/* Document typography stays local to File; JSON and chat keep their own styles. */
+.fw-preview.fw-markdown-preview {
+  padding: 24px max(16px, 4%) 48px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: start;
+}
+
+.fw-markdown-document {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fw-markdown-document > :first-child {
+  margin-top: 0;
+}
+
+.fw-markdown-document > :last-child {
+  margin-bottom: 0;
+}
+
+.fw-markdown-document :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.8em 0 0.65em;
+  color: var(--text-primary);
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.fw-markdown-document h1 {
+  margin-bottom: 0.85em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 1.85em;
+  letter-spacing: -0.025em;
+}
+
+.fw-markdown-document h2 {
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 1.45em;
+  letter-spacing: -0.015em;
+}
+
+.fw-markdown-document h3 {
+  font-size: 1.2em;
+}
+
+.fw-markdown-document h4 {
+  font-size: 1.05em;
+}
+
+.fw-markdown-document :is(h5, h6) {
+  font-size: 1em;
+  color: var(--text-secondary);
+}
+
+.fw-markdown-document :is(p, ul, ol, pre, blockquote, .fw-markdown-table) {
+  margin: 0 0 1.15em;
+}
+
+.fw-markdown-document :is(ul, ol) {
+  padding-inline-start: 1.65em;
+  list-style-position: outside;
+}
+
+.fw-markdown-document ul {
+  list-style-type: disc;
+}
+
+.fw-markdown-document ol {
+  list-style-type: decimal;
+}
+
+.fw-markdown-document ul ul {
+  list-style-type: circle;
+}
+
+.fw-markdown-document li {
+  margin-block: 0.35em;
+  padding-inline-start: 0.15em;
+}
+
+.fw-markdown-document li::marker {
+  color: var(--text-muted);
+}
+
+.fw-markdown-document li > :is(ul, ol, p) {
+  margin-block: 0.4em;
+}
+
+.fw-markdown-document .contains-task-list {
+  list-style: none;
+  padding-inline-start: 0.25em;
+}
+
+.fw-markdown-document .task-list-item > input {
+  margin-inline-end: 0.55em;
+  accent-color: var(--action-primary);
+  vertical-align: middle;
+}
+
+.fw-markdown-document blockquote {
+  padding: 0.7em 1em;
+  border-inline-start: 3px solid var(--border-control);
+  border-radius: 0 6px 6px 0;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.fw-markdown-document blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.fw-markdown-document code {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.fw-markdown-document pre {
+  max-width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  line-height: 1.65;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+.fw-markdown-document pre code {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  white-space: pre;
+}
+
+.fw-markdown-table {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.fw-markdown-table:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.fw-markdown-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+
+.fw-markdown-table :is(th, td) {
+  min-width: 100px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.fw-markdown-table th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.fw-markdown-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.fw-markdown-document hr {
+  height: 0;
+  margin-block: 2em;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.fw-markdown-link {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--text-accent) 35%,
+    transparent
+  );
+  text-underline-offset: 3px;
+}
+
+.fw-markdown-image {
+  color: var(--text-muted);
+  font-size: 0.92em;
+}

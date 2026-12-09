@@ -1,0 +1,258 @@
+.bos-context-menu.model-picker-work.model-picker-effort {
+  width: min(256px, calc(100vw - 24px));
+  min-height: 133px;
+  padding: 12px 16px;
+  border: 0;
+  color: var(--menu-text);
+  border-radius: 16px;
+  background: var(--overlay);
+  box-shadow: inset 0 0 0 1px var(--border-subtle-default), 0 8px 24px -4px var(--cube-overlay-shadow);
+}
+.bos-context-menu.model-picker-work.model-picker-effort:not(:has(.model-picker-slider)) {
+  min-height: 0;
+}
+.model-picker-work .model-picker-effort-panel {
+  gap: 0;
+}
+.model-picker-work .model-picker-effort-heading {
+  color: var(--action-primary);
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  min-height: 28px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.model-picker-work .model-picker-reset.button {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 999px;
+}
+.model-picker-work .model-picker-model-link.button {
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.model-picker-work .model-picker-slider.slider {
+  margin-top: 8px;
+}
+.model-picker-work .model-picker-slider .model-picker-slider-track {
+  height: 24px;
+  min-height: 24px;
+  border-inline-width: 14px;
+  background: var(--surface-secondary);
+}
+html.dark .model-picker-work .model-picker-slider-track,
+html[data-theme="dark"]
+  .model-picker-work
+  .model-picker-slider
+  .model-picker-slider-track {
+  background: var(--surface-secondary);
+}
+.model-picker-work
+  .model-picker-slider[data-orientation="horizontal"]
+  .model-picker-slider-fill {
+  top: 0;
+  bottom: 0;
+  left: -14px !important;
+  height: 24px;
+  padding-right: 14px;
+  border-radius: 999px 0 0 999px;
+  overflow: hidden;
+  background: linear-gradient(to left, #60a5fa, #3b82f6 50%, #2563eb);
+}
+.model-picker-work
+  .model-picker-slider[data-maximum="true"]
+  .model-picker-slider-fill {
+  padding-right: 28px;
+  border-radius: 999px;
+}
+.model-picker-work
+  .model-picker-slider[data-level="max"]
+  .model-picker-slider-fill {
+  background: linear-gradient(to left, #60a5fa, #3b82f6 50%, #2563eb);
+}
+.model-picker-work .model-picker-slider-dots {
+  inset-inline: -2px;
+}
+.model-picker-work .model-picker-slider-dots > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 0;
+  background: var(--text-muted);
+  opacity: 0.1;
+}
+.model-picker-work .model-picker-slider-dots > span[data-filled="true"] {
+  opacity: 0;
+}
+.model-picker-work
+  .model-picker-slider[data-orientation="horizontal"]
+  .model-picker-slider-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 5%);
+}
+.model-picker-work .model-picker-slider-thumb[data-focus-visible="true"]:where([data-keyboard] *) {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--focus-ring),
+    0 4px 6px rgb(0 0 0 / 5%);
+}
+.model-picker-effort-range {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+.model-picker-pixels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.model-picker-flow-pixel {
+  position: absolute;
+  left: calc(100% + 4px);
+  animation: model-picker-particle-flight 1.3s linear infinite;
+  will-change: transform;
+  width: 4px;
+  height: 4px;
+  border-radius: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-picker-pixels {
+    display: none;
+  }
+}
+
+@keyframes model-picker-particle-flight {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: var(--pixel-alpha);
+  }
+  100% {
+    transform: translateX(calc(-100cqw - 8px));
+    opacity: 0;
+  }
+}
+.model-picker-work .model-picker-slider-thumb {
+  transition: left var(--ui-motion-control) var(--ui-motion-ease);
+}
+.model-picker-work .model-picker-slider-fill {
+  transition: width var(--ui-motion-control) var(--ui-motion-ease);
+}
+.model-picker-work
+  .model-picker-slider[data-direct-drag="true"]
+  :is(.model-picker-slider-thumb, .model-picker-slider-fill) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-picker-work
+    :is(.model-picker-slider-thumb, .model-picker-slider-fill) {
+    transition: none;
+  }
+}
+
+.bos-context-menu:is(.model-picker-work, .work-model-picker) {
+  transition: width var(--ui-motion-enter) var(--ui-motion-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bos-context-menu:is(.model-picker-work, .work-model-picker) {
+    transition: none;
+  }
+}
+
+.model-picker-panel-frame {
+  transition: height var(--ui-motion-enter) var(--ui-motion-ease);
+}
+.model-picker-panel-content[data-entering="true"] {
+  animation: model-picker-panel-enter var(--ui-motion-enter)
+    var(--ui-motion-ease) both;
+}
+.model-picker-effort-label {
+  animation: model-picker-label-enter var(--ui-motion-control)
+    var(--ui-motion-ease) both;
+}
+@keyframes model-picker-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--panel-enter-x));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes model-picker-label-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-picker-panel-frame {
+    transition: none;
+  }
+  .model-picker-panel-content[data-entering="true"],
+  .model-picker-effort-label {
+    animation: none;
+  }
+}
+
+/* Interactive feedback shares existing menu semantics, never selection state. */
+@media (hover: hover) and (pointer: fine) {
+  .model-picker-popover :is(.model-picker-reset, .model-picker-model-link,
+    .work-model-picker-clear, .work-model-picker-clear-text, .work-model-picker-manage):not(:disabled):not([aria-disabled="true"]):not([data-disabled="true"]):hover {
+    background: var(--menu-hover);
+    color: var(--menu-text);
+  }
+  .model-picker-work .model-picker-slider:not([data-disabled="true"]):not([aria-disabled="true"]):hover .model-picker-slider-thumb {
+    box-shadow: inset 0 0 0 1px var(--border-control), 0 4px 6px rgb(0 0 0 / 5%);
+  }
+}
+.model-picker-popover :is(.model-picker-reset, .model-picker-model-link,
+  .work-model-picker-clear, .work-model-picker-clear-text, .work-model-picker-manage)[data-focus-visible="true"]:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.model-picker-popover :is(.model-picker-reset, .model-picker-model-link,
+  .work-model-picker-clear, .work-model-picker-clear-text, .work-model-picker-manage) {
+  transition: background-color 100ms linear, color 100ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-picker-popover :is(.model-picker-reset, .model-picker-model-link,
+    .work-model-picker-clear, .work-model-picker-clear-text, .work-model-picker-manage) { transition: none; }
+}
+
+/* Figma overlay mapping is scoped until the remaining legacy consumers migrate. */
+.bos-context-menu.model-picker-popover:is(.model-picker-work, .work-model-picker) {
+  --overlay: light-dark(#ffffff, #222222);
+  --menu-background: var(--overlay);
+  background: var(--overlay);
+}

@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="737" height="696" viewBox="0 0 737 696" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ambient glow / soft lilac" filter="url(#filter0_f_0_117)">
+<ellipse cx="368.5" cy="348" rx="213.5" ry="193" fill="#F1EEFF" fill-opacity="0.26"/>
+</g>
+<defs>
+<filter id="filter0_f_0_117" x="0" y="0" width="737" height="696" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="77.5" result="effect1_foregroundBlur_0_117"/>
+</filter>
+</defs>
+</svg>

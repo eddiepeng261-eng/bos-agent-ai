@@ -1,0 +1,251 @@
+.edit-project-container {
+  max-width: 600px;
+}
+
+.edit-project-dialog.modal__dialog {
+  --project-border: var(--ui-divider);
+  --project-text: var(--ui-heading);
+  width: 100%;
+  max-width: 520px;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--project-border);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  color: var(--project-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 10%);
+}
+
+.edit-project-dialog .edit-project-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0;
+}
+
+.edit-project-dialog .edit-project-heading {
+  flex: 1;
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+
+.edit-project-dialog .edit-project-body {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.edit-project-field,
+.edit-project-sources {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-project-label {
+  margin: 0;
+}
+
+.edit-project-input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--project-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  line-height: 26px;
+}
+
+.edit-project-input:focus-visible:where([data-keyboard] *) {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 24%, transparent);
+}
+
+.edit-project-folder-list {
+  overflow: hidden;
+  border: 1px solid var(--project-border);
+  border-radius: 10px;
+}
+
+.edit-project-folder,
+.edit-project-add-folder {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 8px 0 12px;
+}
+
+.edit-project-folder {
+  border-bottom: 1px solid var(--project-border);
+}
+
+.edit-project-folder-name {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edit-project-add-folder {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.edit-project-icon {
+  display: block;
+  flex-shrink: 0;
+  filter: brightness(0);
+}
+
+.edit-project-icon-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.edit-project-primary {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--project-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+}
+
+.edit-project-primary-choice {
+  opacity: 0;
+}
+
+.edit-project-folder:hover .edit-project-primary-choice,
+.edit-project-folder:focus-within:where([data-keyboard] *) .edit-project-primary-choice {
+  opacity: 1;
+}
+
+.edit-project-dialog .edit-project-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.edit-project-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.edit-project-button {
+  min-width: 80px;
+  min-height: 34px;
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.edit-project-remove {
+  background: transparent;
+  color: var(--ui-danger-field);
+}
+
+.edit-project-cancel {
+  border-color: var(--project-border);
+  background: var(--bg-surface);
+}
+
+.edit-project-save {
+  background: var(--ui-button);
+  color: var(--text-on-accent);
+}
+
+.edit-project-confirm-remove {
+  background: var(--ui-danger-field);
+  color: var(--text-on-accent);
+}
+
+.edit-project-dialog button:enabled {
+  cursor: pointer;
+}
+
+.edit-project-dialog button:disabled,
+.edit-project-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.edit-project-icon-button:hover:enabled,
+.edit-project-add-folder:hover:enabled,
+.edit-project-cancel:hover:enabled,
+.edit-project-remove:hover:enabled {
+  background: var(--bg-hover);
+}
+
+.edit-project-save:hover:enabled {
+  background: var(--ui-button-hover);
+}
+
+.edit-project-dialog button:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+html.dark .edit-project-icon {
+  filter: brightness(0) invert(1);
+}
+
+@media (hover: none) {
+  .edit-project-primary-choice {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .edit-project-dialog.modal__dialog {
+    padding: 20px;
+  }
+
+  .edit-project-primary {
+    max-width: 96px;
+    white-space: normal;
+  }
+}

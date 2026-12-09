@@ -1,0 +1,114 @@
+.settings-page.settings-page-computer-use {
+  max-width: 1024px;
+  padding: 0 96px 48px;
+}
+.settings-page-computer-use .settings-section h2 {
+  margin-bottom: 32px;
+}
+.computer-use-settings .settings-group {
+  border-color: var(--cube-group-border);
+}
+.computer-use-settings .settings-row {
+  min-height: 0;
+}
+.computer-use-settings .settings-row-copy .cua-installation-detail {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.cua-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cua-status {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.cua-status[data-status="installed"] {
+  padding: 6px;
+  border-radius: 24px;
+  color: var(--success);
+  background: var(--success-soft);
+}
+.cua-status[data-status="needs_attention"],
+.cua-permission-note[data-status="needs_attention"] {
+  color: var(--warning);
+}
+.computer-use-settings .cua-refresh-button {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+.computer-use-settings .cua-configure-button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 24px;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.computer-use-settings .cua-configure-button:hover {
+  opacity: 0.85;
+}
+.computer-use-settings button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.cua-permission-note,
+.cua-read-error {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+.cua-read-error {
+  color: var(--danger);
+}
+.cua-disable-button {
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+html.dark .cua-configure-button img,
+html.dark .cua-refresh-button img{
+  filter: invert(1);
+}
+@container (max-width: 850px) {
+  .settings-page.settings-page-computer-use {
+    padding-inline: 32px;
+  }
+}
+@container (max-width: 580px) {
+  .settings-page.settings-page-computer-use {
+    padding-inline: 24px;
+  }
+  .computer-use-settings .settings-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.computer-use-settings .settings-group > .settings-row:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cua-refresh-button img,
+.cua-configure-button img {
+  flex-shrink: 0;
+}

@@ -1,0 +1,163 @@
+
+.workspace-root .workspace-canvas .conversation-tool-trigger .work-tool-feedback {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"][data-tone="neutral"] {
+  background: var(--surface-primary);
+  border-color: var(--border-subtle-primary);
+}
+.workspace-root .workspace-canvas .work-tool-feedback button { color: var(--text-muted); }
+.workspace-root .workspace-canvas .work-tool-feedback button:is(:hover, :focus-visible:where([data-keyboard] *)) { color: var(--text-primary); }
+
+/* Keep the tool caret adjacent to its label; feedback alone occupies the end. */
+.workspace-root .workspace-canvas .conversation-tool-summary { flex: 0 1 auto; }
+.workspace-root .workspace-canvas details[open] > summary :is(.conversation-process-caret, .conversation-tool-caret, .conversation-tool-data-caret) { opacity: 1; }
+.workspace-root .workspace-canvas :is(.conversation-process-caret, .conversation-tool-caret, .conversation-tool-data-caret) { transition: transform 200ms ease-out, opacity 200ms ease-out; }
+
+@supports (interpolate-size: allow-keywords) {
+  .workspace-root .workspace-canvas :is(.conversation-process, .work-tool-group, .conversation-tool, .conversation-tool-data) { interpolate-size: allow-keywords; }
+  .workspace-root .workspace-canvas :is(.conversation-process, .work-tool-group, .conversation-tool, .conversation-tool-data)::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: block-size 200ms ease-out, opacity 200ms ease-out, content-visibility 200ms allow-discrete;
+  }
+  .workspace-root .workspace-canvas :is(.conversation-process, .work-tool-group, .conversation-tool, .conversation-tool-data)[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .workspace-canvas :is(.conversation-process, .work-tool-group, .conversation-tool, .conversation-tool-data)::details-content,
+  .workspace-root .workspace-canvas :is(.conversation-process-caret, .conversation-tool-caret, .conversation-tool-data-caret) { transition: none; }
+}
+
+/* Work variant of the installed Cube/HeroUI Disclosure primitive. */
+.workspace-root .workspace-canvas .work-disclosure { min-width: 0; }
+.workspace-root .workspace-canvas .work-disclosure-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.workspace-root .workspace-canvas .work-disclosure-trigger {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-muted);
+  justify-content: flex-start;
+}
+.workspace-root .workspace-canvas .work-disclosure-header > .work-disclosure-trigger { flex: 0 1 auto; }
+.workspace-root .workspace-canvas .work-disclosure-header > .work-tool-feedback { margin-left: auto; flex: none; display: inline-flex; }
+.workspace-root .workspace-canvas .work-disclosure[data-expanded] > .work-disclosure-trigger .conversation-process-caret,
+.workspace-root .workspace-canvas .work-disclosure[data-expanded] > .work-disclosure-header .conversation-tool-caret { opacity: 1; }
+.workspace-root .workspace-canvas .work-disclosure > .disclosure__content {
+  transition: height 200ms ease-out, opacity 200ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .workspace-canvas .work-disclosure > .disclosure__content { transition: none; }
+}
+
+.workspace-root .workspace-canvas .conversation-tool-data > .work-disclosure-trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 4px 0;
+  font-size: 12px;
+  line-height: 20px;
+}
+.workspace-root .workspace-canvas .conversation-tool-data[data-expanded] > .work-disclosure-trigger .conversation-tool-data-caret {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+.workspace-root .workspace-canvas .conversation-tool-data .disclosure__content > .markdown-code-block { margin-left: 0; }
+
+/* A group's expanded state does not change its ink or hierarchy inset. */
+.workspace-root .workspace-canvas .work-tool-group > .work-disclosure-trigger,
+.workspace-root .workspace-canvas .work-tool-group > .work-disclosure-trigger .process-tool-group-label {
+  color: var(--text-secondary);
+}
+/* Groups also render beside a collapsed process root, not only inside it. */
+.workspace-root .workspace-canvas .work-tool-group > .work-disclosure-trigger {
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.workspace-root .workspace-canvas .work-tool-group > .work-disclosure-trigger > span:first-child {
+  display: flex;
+  align-items: center;
+}
+.workspace-root .workspace-canvas .work-tool-group .process-tool-group-label { min-width: 0; }
+.workspace-root .workspace-canvas .work-tool-group .process-tool-group-label > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-root .workspace-canvas .work-tool-group > .work-disclosure-trigger > .text-muted {
+  flex-shrink: 0;
+  color: inherit;
+}
+.workspace-root .workspace-canvas .work-disclosure:is(.conversation-tool, .work-tool-group) > .disclosure__content {
+  margin-left: 8px;
+  padding: 4px 0 4px 15px;
+  border-left: 1px solid var(--border-subtle-primary);
+}
+
+.workspace-root .workspace-canvas .work-disclosure > .disclosure__content:not([data-expanded]) {
+  padding-block: 0;
+  border-left-color: transparent;
+}
+
+/* One quiet action row; long output scrolls underneath a stable header. */
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"] .markdown-code-head { gap: 6px; }
+.workspace-root .workspace-canvas .work-tool-output-toggle,
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"] .markdown-code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 28px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+.workspace-root .workspace-canvas .work-tool-output-toggle {
+  gap: 8px;
+  padding: 4px 6px;
+  font: 500 12px/20px var(--font-sans);
+  cursor: pointer;
+}
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"] .markdown-code-copy { width: 28px; height: 28px; }
+.workspace-root .workspace-canvas .work-tool-output-toggle:is(:hover, :focus-visible:where([data-keyboard] *)),
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"] .markdown-code-copy:is(:hover, :focus-visible:where([data-keyboard] *)) {
+  color: var(--text-primary);
+  background: var(--background-hover);
+}
+.workspace-root .workspace-canvas .work-tool-output-toggle:focus-visible:where([data-keyboard] *) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.workspace-root .workspace-canvas .work-tool-output-toggle .cube-icon { transition: transform 200ms ease-out; }
+.workspace-root .workspace-canvas .work-tool-output-toggle[aria-expanded="true"] .cube-icon { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .workspace-canvas .work-tool-output-toggle,
+  .workspace-root .workspace-canvas .work-tool-output-toggle .cube-icon,
+  .workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"] .markdown-code-copy { transition: none; }
+}
+
+/* Latest Cube CodeBlock: compact header geometry, theme-bound copy glyph. */
+.workspace-root .workspace-canvas .markdown-code-block[data-surface="tool"] .markdown-code-copy { color: var(--text-primary); }
+
+/* Work/ToolView 27187:67471: 28px row, zero vertical inset, muted action glyph. */
+.workspace-root .workspace-canvas .conversation-process .conversation-tool > .work-disclosure-header > .conversation-tool-trigger {
+  min-height: 28px;
+  height: 28px;
+  padding: 0;
+  line-height: 26px;
+}
+.workspace-root .workspace-canvas .conversation-process .conversation-tool > .work-disclosure-header > .conversation-tool-trigger > span:first-child .cube-icon {
+  color: var(--text-muted);
+}

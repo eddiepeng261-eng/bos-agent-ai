@@ -1,0 +1,74 @@
+/* Figma Chat roles 27957:6044–6047, verified 2026-11-16.
+ * Local foreground bridge: Figma foreground/default is #121212 in Light;
+ * the older application text-primary is still #0a0a0a. Do not mutate Base here.
+ * User background aliases neutral950/neutral50 at 6%, not the old orange foreground.
+ */
+.chat-page {
+  --chat-role-foreground: #121212;
+  --chat-user-background: rgb(18 18 18 / 6%);
+  --chat-user-foreground: var(--chat-role-foreground);
+  --chat-assistant-background: transparent;
+  --chat-assistant-foreground: var(--chat-role-foreground);
+}
+html.dark .chat-page{
+  --chat-role-foreground: var(--text-primary);
+  --chat-user-background: rgb(250 250 250 / 6%);
+}
+
+/* Cube Chat 24353:5404. Keep Work's tool and disclosure recipes independent. */
+.chat-page :is(.conversation-user-message, .conversation-assistant-message) {
+  --conversation-foreground: var(--chat-assistant-foreground);
+  --conversation-muted: var(--text-muted);
+  --conversation-border: var(--border-subtle);
+  --conversation-surface: var(--chat-assistant-background);
+  font-family: var(--font-sans);
+}
+
+.chat-page .conversation-user-message {
+  --conversation-surface: var(--chat-user-background);
+  --conversation-foreground: var(--chat-user-foreground);
+}
+
+.chat-page .conversation-assistant-message {
+  background: var(--chat-assistant-background);
+}
+
+.chat-page .conversation-user-content {
+  width: max-content;
+  max-width: min(672px, 100%);
+  border-radius: 24px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: start;
+}
+
+/* Contained rich content still needs an explicit width to lay out its scroller. */
+.chat-page .conversation-user-content:has(.markdown-code-block, .markdown-table-wrap) {
+  width: min(672px, 100%);
+}
+
+.chat-page .conversation-assistant-message .markdown-content {
+  line-height: 24px;
+}
+
+.chat-page .conversation-assistant-message .markdown-paragraph {
+  margin-bottom: 8px;
+}
+
+.chat-page .conversation-assistant-message .markdown-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.chat-page .conversation-message-meta {
+  min-height: 24px;
+}
+
+.chat-page .conversation-message-action {
+  width: 24px;
+  height: 24px;
+}
+
+.chat-page .conversation-icon-copy {
+  mask-image: url("../assets/cube-chat/copy.svg");
+}

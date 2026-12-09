@@ -1,0 +1,462 @@
+.fw-workbench {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--foreground);
+}
+.conversation-file-panel {
+  /* The panel overlaps Chat's window drag region, including its tab controls. */
+  -webkit-app-region: no-drag;
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 65%);
+  min-width: min(359px, 100%);
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-drawer);
+}
+@media (max-width: 800px) {
+  .conversation-file-panel { width: 100%; }
+}
+.fw-workbench button,
+.fw-modal button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border-radius: 5px;
+  padding: 4px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fw-workbench button:hover,
+.fw-modal button:hover {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.fw-workbench button:disabled,
+.fw-modal button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.fw-workbench button:focus-visible:where([data-keyboard] *),
+.fw-workbench input:focus-visible:where([data-keyboard] *),
+.fw-modal button:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.fw-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.fw-toolbar > span:first-child {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.fw-main-toolbar {
+  flex-wrap: nowrap;
+}
+.fw-main-toolbar > input {
+  min-width: 30px;
+  width: 100%;
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 7px;
+}
+.fw-options {
+  font-size: 11px;
+}
+.fw-options label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6px minmax(0, 32%);
+  flex: 1;
+  min-height: 0;
+}
+.fw-layout.collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fw-resizer {
+  z-index: 1;
+}
+.fw-sidebar {
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid var(--border);
+}
+.fw-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.fw-tree {
+  padding: 4px 0;
+}
+.fw-tree-row {
+  display: flex !important;
+  width: 100%;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  height: 28px;
+  border-radius: 0 !important;
+}
+.fw-tree-row svg,
+.fw-tree-spacer {
+  flex-shrink: 0;
+}
+.fw-tree-row span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fw-tree-spacer {
+  width: 12px;
+}
+.fw-tree-row.selected {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.fw-document {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fw-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 7px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+.fw-path {
+  display: flex;
+  min-width: 0;
+}
+.fw-path-directory {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fw-path-name {
+  flex-shrink: 0;
+}
+.fw-breadcrumb > button {
+  flex-shrink: 0;
+}
+.fw-editor {
+  flex: 1;
+  min-height: 80px;
+  overflow: hidden;
+}
+.fw-notice,
+.fw-error {
+  padding: 7px 10px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.fw-notice {
+  color: var(--muted);
+}
+.fw-error {
+  color: #bb6426;
+  background: color-mix(in srgb, #e29735 10%, transparent);
+}
+.fw-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  padding: 24px;
+  color: var(--muted);
+}
+.fw-empty svg {
+  opacity: 0.55;
+}
+.fw-tree-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  color: var(--muted);
+  opacity: 0.65;
+}
+.fw-preview,
+.fw-table,
+.fw-sqlite {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.fw-unavailable {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 55px 32px 64px;
+  background: light-dark(#fff, var(--bg-canvas, #111113));
+  color: light-dark(#111, var(--text-primary, #f7f7f8));
+  text-align: center;
+}
+.fw-unavailable-icon {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: light-dark(#f4f4f6, var(--bg-subtle, #2a2a2e));
+}
+.fw-unavailable-icon img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.fw-unavailable-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.fw-unavailable-copy p {
+  margin: 0;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+}
+.fw-unavailable-copy span {
+  color: light-dark(#62626d, var(--text-secondary, #bcbcc5));
+  font-size: 12px;
+  line-height: 22px;
+}
+.fw-preview pre {
+  overflow: auto;
+}
+.fw-preview h1 {
+  font-size: 1.7em;
+  font-weight: 600;
+}
+.fw-preview h2 {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+.fw-preview p,
+.fw-preview ul,
+.fw-preview pre {
+  margin: 10px 0;
+}
+.fw-json-children {
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+.fw-json-leaf {
+  padding: 3px 0;
+}
+.fw-table {
+  padding: 0;
+}
+.fw-table table {
+  border-collapse: collapse;
+  min-width: 100%;
+  white-space: pre-wrap;
+}
+.fw-table th {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  text-align: left;
+}
+.fw-table td,
+.fw-table th {
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  min-width: 70px;
+  max-width: 350px;
+  overflow-wrap: anywhere;
+}
+.fw-sqlite textarea {
+  display: block;
+  min-height: 70px;
+  width: 100%;
+  font-family: monospace;
+  border: 1px solid var(--border);
+  padding: 8px;
+}
+.fw-image {
+  flex: 1;
+  overflow: auto;
+  background: repeating-conic-gradient(#8882 0% 25%, transparent 0% 50%) 0
+    0/16px 16px;
+}
+.fw-pdf {
+  flex: 1;
+  min-height: 200px;
+  width: 100%;
+  border: 0;
+}
+.fw-media {
+  max-width: 100%;
+  margin: auto;
+}
+.fw-compare {
+  display: flex;
+  flex-direction: column;
+  height: 40%;
+  min-height: 130px;
+  border-top: 1px solid var(--border);
+}
+.fw-compare > p {
+  padding: 5px 10px;
+}
+.fw-recovery {
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.fw-recovery textarea {
+  width: 100%;
+  height: 90px;
+}
+.fw-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--foreground);
+}
+.fw-modal > div,
+.fw-modal > form {
+  width: 400px;
+  max-width: 90vw;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  box-shadow: 0 12px 50px #0003;
+}
+.fw-modal h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.fw-modal p {
+  margin: 12px 0;
+  font-size: 12px;
+}
+.fw-modal label > input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.fw-modal button {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  margin-right: 8px;
+}
+
+.fw-modal::backdrop {
+  background: #0006;
+}
+
+/* File identity stays readable while the independent preview owns scrolling. */
+.fw-document > .fw-breadcrumb {
+  min-height: 48px;
+  padding: 8px 16px;
+  gap: 12px;
+  border-bottom: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.fw-document .fw-path {
+  flex: 1;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.fw-document .fw-path-name {
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fw-document .fw-path-directory { font-size: 12px; }
+.fw-document > .fw-toolbar {
+  padding: 4px 16px 12px;
+  gap: 4px 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.fw-document > .fw-toolbar > span:first-child {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.fw-document > .fw-toolbar > button { min-height: 32px; }
+
+.fw-office-preview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.fw-office-frame {
+  border: 0;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}

@@ -1,0 +1,41 @@
+appId: ai.bosagent.local
+productName: BosAgent Local
+directories:
+  output: release
+files:
+  - out
+  - package.json
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - third_party/*
+  - src/renderer/ui/react-bits/LICENSE.md
+  - src/renderer/assets/fonts/IBMPlexMono-OFL.txt
+  - src/renderer/public/assets/fonts/*-LICENSE.txt
+  - "!**/*.map"
+  - "!node_modules/!(ws|zod|pdfjs-dist|mvdan-sh|ffi-rs|ignore|@yuuang){,/**/*}"
+  - "!node_modules/@yuuang/!(ffi-rs-*-${arch}|ffi-rs-*-${arch}-*){,/**/*}"
+extraResources:
+  - from: build/omp-runtime
+    to: omp-runtime
+    filter:
+      - "**/*"
+      - "!node_modules{,/**/*}"
+  - from: build/omp-runtime/node_modules
+    to: omp-runtime/node_modules
+asar: true
+asarUnpack:
+  - "**/*.{node,wasm}"
+npmRebuild: false
+publish: null
+mac:
+  identity: "-"
+  hardenedRuntime: false
+  # These verified upstream binaries must keep their original signatures and hashes.
+  signIgnore:
+    - "/Resources/omp-runtime/"
+  category: public.app-category.developer-tools
+win:
+  signAndEditExecutable: false
+linux:
+  category: Development
+  icon: build/icon.png

@@ -1,0 +1,177 @@
+/* Cube MCP confirmations: 25765:50248 / 25765:50306. */
+.settings-confirm-dialog:is(
+  [data-testid="mcp-delete-dialog"],
+  [data-testid="mcp-discard-dialog"]
+) {
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  gap: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: var(--cube-radius-modal);
+  box-shadow: 0 24px 32px var(--cube-overlay-shadow);
+}
+.settings-confirm-dialog:is(
+    [data-testid="mcp-delete-dialog"],
+    [data-testid="mcp-discard-dialog"]
+  )
+  [data-slot="modal-header"] {
+  padding-right: 24px;
+}
+.settings-confirm-dialog:is(
+    [data-testid="mcp-delete-dialog"],
+    [data-testid="mcp-discard-dialog"]
+  )
+  .settings-dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.settings-confirm-dialog:is(
+    [data-testid="mcp-delete-dialog"],
+    [data-testid="mcp-discard-dialog"]
+  )
+  p {
+  margin: 0;
+  padding-right: 16px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.settings-confirm-dialog:is(
+    [data-testid="mcp-delete-dialog"],
+    [data-testid="mcp-discard-dialog"]
+  )
+  p[role="alert"] {
+  color: var(--danger);
+  margin-top: 8px;
+}
+.settings-confirm-dialog:is(
+    [data-testid="mcp-delete-dialog"],
+    [data-testid="mcp-discard-dialog"]
+  )
+  [data-slot="modal-footer"] {
+  margin-top: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mcp-editor-fields {
+  display: grid;
+  min-inline-size: 0;
+  gap: 16px;
+}
+.mcp-editor-identity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mcp-editor-fields .settings-disclosure summary {
+  color: var(--text-primary);
+}
+.mcp-editor-footer,
+.mcp-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.mcp-editor-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+.mcp-editor-actions {
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+.mcp-draft-status {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.mcp-probe-result {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--status-success-bg);
+  color: var(--status-success);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mcp-probe-result[data-success="false"] {
+  background: var(--danger-soft);
+  color: var(--danger-soft-foreground);
+}
+.mcp-probe-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.mcp-probe-summary > .cube-icon {
+  flex: none;
+  margin-top: 2px;
+}
+.mcp-probe-result p {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+}
+.mcp-probe-result .mcp-probe-server {
+  color: var(--text-primary);
+}
+.mcp-probe-tools {
+  margin: 8px 0 0 24px;
+  color: var(--text-primary);
+}
+.mcp-probe-tools summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.mcp-probe-tools ul {
+  max-height: min(140px, 22dvh);
+  margin: 6px 0 0;
+  padding-inline-start: 1.25em;
+  overflow-y: auto;
+  list-style: disc;
+}
+.mcp-probe-tools :is(summary, ul):focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .mcp-editor-identity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:is(
+  [data-testid="mcp-delete-confirm"],
+  [data-testid="mcp-discard-confirm"]
+):enabled {
+  border-color: transparent;
+  background: var(--status-danger);
+  color: #fff;
+}
+:is(
+    [data-testid="mcp-delete-confirm"],
+    [data-testid="mcp-discard-confirm"]
+  ):enabled:hover {
+  background: color-mix(in srgb, var(--status-danger) 85%, black);
+  color: #fff;
+}
+:is(
+    [data-testid="mcp-delete-confirm"],
+    [data-testid="mcp-discard-confirm"]
+  ):enabled:active {
+  background: color-mix(in srgb, var(--status-danger) 75%, black);
+}
+
+.settings-confirm-dialog:is(
+    [data-testid="mcp-delete-dialog"],
+    [data-testid="mcp-discard-dialog"]
+  )
+  [data-slot="modal-body"] {
+  margin: 0;
+  padding: 0;
+  flex: none;
+}

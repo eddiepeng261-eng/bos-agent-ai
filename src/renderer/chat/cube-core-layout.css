@@ -1,0 +1,89 @@
+/* Work/ConversationHeader 25193:63416: align the 40px control row with
+ * the sidebar and inspector. The 1px divider is outside the control row. */
+:root .workspace-root .workspace-conversation-header-shell {
+  height: 41px;
+  flex-basis: 41px;
+  border-bottom: 1px solid var(--border-subtle-default);
+}
+:root
+  .workspace-root
+  .workspace-conversation-header-shell
+  .workspace-conversation-header {
+  height: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  padding-right: calc(12px + 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+}
+:root
+  .workspace-root
+  .workspace-conversation-header-shell
+  .workspace-conversation-sidebar-closed {
+  padding-left: 82px;
+}
+:root[data-windows]
+  .workspace-root
+  .workspace-conversation-header-shell
+  .workspace-conversation-sidebar-closed {
+  padding-left: 2px;
+}
+:root
+  .workspace-root
+  .workspace-conversation-header-shell
+  .workspace-conversation-title {
+  max-width: min(100%, 720px);
+  font-weight: 500;
+}
+:root
+  .workspace-root
+  .workspace-canvas:not(.workspace-home)
+  .conversation-scroll-populated
+  > div,
+:root
+  .workspace-root
+  .workspace-canvas:not(.workspace-home)
+  .workspace-composer,
+:root .workspace-root .workspace-canvas:not(.workspace-home) .composer-queue {
+  max-width: 680px;
+}
+:root .workspace-root .workspace-canvas .conversation-user-content {
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+:root .workspace-root .workspace-canvas .request-composer-request {
+  max-width: 640px;
+}
+:root .workspace-root .approval-bar-wrap .approval-bar {
+  background: light-dark(var(--surface), #323232);
+  border-color: var(--border-subtle-secondary);
+}
+:root .workspace-root .approval-bar-preview {
+  background: var(--cube-default-soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+:root .workspace-root .workspace-inspector-content,
+:root .workspace-root .right-panel {
+  background: var(--background);
+}
+:root .workspace-root .right-panel-toolbar {
+  height: 41px;
+  min-height: 41px;
+  flex-basis: 41px;
+  padding: 4px 12px;
+  padding-right: calc(12px + 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+  gap: 8px;
+  border-bottom: 1px solid var(--border-subtle-default);
+  background: var(--background);
+}
+:root .workspace-root .right-panel-toolbar > .btn-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+}
+:root
+  .workspace-root
+  .workspace-home:has(.work-home-activity)
+  .workspace-home-footnote {
+  display: none;
+}

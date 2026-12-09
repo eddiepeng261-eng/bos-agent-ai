@@ -1,0 +1,277 @@
+.composer-shortcut-panel {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: max-content;
+  box-sizing: border-box;
+  visibility: hidden;
+  -webkit-app-region: no-drag;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--overlay);
+  color: var(--foreground);
+  box-shadow: 0 8px 12px var(--color-shadow-overlay, rgb(0 0 0 / 8%));
+  font-family: var(--font-sans);
+  font-size: 14px;
+  text-align: left;
+}
+
+.composer-shortcut-title {
+  flex: none;
+  padding: 12px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.composer-shortcut-status {
+  flex: none;
+  padding: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.composer-shortcut-list {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: min(360px, 48vh);
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+}
+
+.composer-shortcut-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.composer-shortcut-row:hover:enabled {
+  background: light-dark(
+    var(--default),
+    color-mix(in srgb, var(--overlay), var(--default-hover) 55%)
+  );
+}
+
+.composer-shortcut-row[data-active="true"]:enabled {
+  background: light-dark(var(--default), var(--default-hover));
+}
+
+.composer-shortcut-row:disabled {
+  cursor: not-allowed;
+}
+
+.composer-shortcut-row:disabled,
+.composer-shortcut-row:disabled
+  :is(.composer-shortcut-icon, .composer-shortcut-hint) {
+  color: var(--disabled-foreground);
+}
+
+.composer-shortcut-copy {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  height: 48px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.composer-shortcut-copy > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-shortcut-icon,
+.composer-shortcut-hint {
+  color: var(--muted);
+}
+
+.composer-shortcut-row[data-active="true"]:enabled
+  :is(.composer-shortcut-icon, .composer-shortcut-hint) {
+  color: light-dark(
+    var(--muted),
+    color-mix(in srgb, var(--muted), var(--foreground) 30%)
+  );
+}
+
+.composer-shortcut-hint {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.composer-shortcut-icon {
+  box-sizing: border-box;
+  flex: none;
+  padding: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 23px;
+  text-align: center;
+}
+
+.composer-shortcut-icon[data-symbol="@"] {
+  width: 32px;
+}
+.composer-shortcut-icon[data-symbol="#"] {
+  width: 27px;
+}
+.composer-shortcut-label u {
+  text-decoration-skip-ink: none;
+}
+
+.composer-shortcut-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px;
+  font-weight: 500;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.composer-shortcut-empty-hint {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.chat-editor-shell {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-editor-shell .chat-editor {
+  height: auto;
+  margin: 0;
+}
+
+.chat-composer-row-expanded .chat-editor-shell {
+  grid-area: input;
+}
+
+.conversation-reference {
+  color: var(--link);
+  overflow-wrap: anywhere;
+}
+
+.conversation-reference .composer-reference-source {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.conversation-reference-link {
+  cursor: pointer;
+}
+
+.conversation-reference-link:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pasted-text {
+  margin: 4px 0;
+}
+
+.pasted-text-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pasted-text-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pasted-text-toggle:hover {
+  background: var(--bg-hover);
+}
+
+.pasted-text-toggle span {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.pasted-text-remove {
+  display: grid;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.pasted-text-remove:hover {
+  background: var(--bg-hover);
+}
+
+.pasted-text-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 4px 0 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pasted-text[data-collapsed="true"] .pasted-text-body {
+  display: none;
+}

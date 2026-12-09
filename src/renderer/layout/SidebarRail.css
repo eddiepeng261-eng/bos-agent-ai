@@ -1,0 +1,32 @@
+.workspace-sidebar-scrim {
+  display: none;
+}
+
+@media (width < 1120px) {
+  /* Electron drag regions bypass DOM inert/hit testing. Disable the covered
+   * content header while the modal rail is open, then restore it on close. */
+  :is(.workspace-root, .settings-shell)[data-sidebar-collapsible="true"] > [inert] .drag-region {
+    -webkit-app-region: no-drag;
+  }
+  :is(.workspace-root, .settings-shell)[data-sidebar-collapsible="true"] > .workspace-sidebar-rail {
+    position: absolute;
+    inset: 0 auto 0 0;
+    /* The existing Chat edit portal starts at layer 50. */
+    z-index: 41;
+    height: 100%;
+    box-shadow: var(--overlay-shadow);
+  }
+  :is(.workspace-root, .settings-shell)[data-sidebar-collapsible="true"]
+    > .workspace-sidebar-rail
+    .panel-edge-resizer {
+    display: none;
+  }
+  :is(.workspace-root, .settings-shell)[data-sidebar-collapsible="true"] > .workspace-sidebar-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    border: 0;
+    background: color-mix(in srgb, var(--mask) 24%, transparent);
+  }
+}

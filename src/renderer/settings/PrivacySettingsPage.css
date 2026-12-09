@@ -1,0 +1,3 @@
+.settings-page:has([data-testid="settings-privacy-page"]) .settings-clear-button { min-height: 24px; padding: 3px 8px; border-radius: 999px; font-size: 12px; line-height: 18px; }
+.settings-page:has([data-testid="settings-privacy-page"]) .settings-clear-button { background: var(--status-danger); border-color: var(--status-danger); color: #fff; }
+.settings-page:has([data-testid="settings-privacy-page"]) .settings-clear-button:hover:not(:disabled) { background: color-mix(in srgb, var(--status-danger) 85%, black); color: #fff; }

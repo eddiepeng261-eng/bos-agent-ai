@@ -1,0 +1,36 @@
+/* 服务商统一下拉 (ProviderSelect)：覆盖 HeroUI 默认 popover 样式 */
+.provider-select-popover {
+  --ps-canvas: light-dark(#fff, var(--bg-elevated));
+  --ps-border: light-dark(#e6e6ea, var(--border-control));
+  --ps-text: light-dark(#111113, var(--text-primary));
+  z-index: 80;
+  width: var(--trigger-width);
+  max-width: calc(100vw - 40px);
+  border: 1px solid var(--ps-border);
+  border-radius: 12px;
+  background: var(--ps-canvas);
+  color: var(--ps-text);
+  padding: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+  animation: none;
+  font-family: var(--font-sans);
+}
+
+.provider-select-menu {
+  max-height: 224px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 160ms ease;
+}
+
+.provider-select-menu[data-scrolling="true"] {
+  scrollbar-color: var(--muted) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .provider-select-menu {
+    transition: none;
+  }
+}

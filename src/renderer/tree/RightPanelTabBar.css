@@ -1,0 +1,123 @@
+.right-panel-toolbar {
+  display: flex;
+  box-sizing: border-box;
+  height: 40px;
+  min-height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: var(--bg-surface);
+  padding: 8px 12px;
+}
+/* Match the compact Cube conversation-header controls, including the hit area. */
+.right-panel-toolbar > .btn-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 999px;
+}
+.right-panel-toolbar.is-home {
+  justify-content: flex-end;
+}
+.right-panel-tabs {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  overflow: auto;
+}
+.right-panel-tab-entry {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.right-panel-tab-entry.is-active {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+.right-panel-tab {
+  display: inline-flex;
+  height: 22px;
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  max-width: 150px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 0 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.right-panel-tab:hover {
+  color: var(--foreground);
+}
+.right-panel-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.right-panel-tab.is-active {
+  background: transparent;
+  color: var(--foreground);
+}
+.right-panel-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.right-panel-divider {
+  height: 8px;
+  width: 1px;
+  background: var(--border);
+}
+
+.right-panel-tab-close {
+  display: inline-flex;
+  height: 20px;
+  width: 20px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 1;
+  padding: 0;
+}
+.right-panel-tab-close:hover {
+  background: var(--bg-hover);
+  color: var(--foreground);
+}
+
+.right-panel-tab > svg,
+.right-panel-tab > .cube-icon,
+.right-panel-tab-dirty {
+  flex-shrink: 0;
+}
+.right-panel-tab-dirty {
+  font-size: 8px;
+}
+
+.right-panel-tab:focus-visible:where([data-keyboard] *),
+.right-panel-tab-close:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.right-panel-tab-entry:not(.is-active):hover {
+  background: var(--bg-hover);
+}
+.right-panel-tab-close {
+  margin-right: 3px;
+}

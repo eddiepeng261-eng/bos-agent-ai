@@ -1,0 +1,807 @@
+@import "./navigation-glass.css";
+@import "../chat/cube-core-layout.css";
+/* Cube Web: Work/Shell 24270:1751, Header 25193:63416 and
+ * Chat/HomeWorkspace 25536:987. Layout only; runtime state stays in its owners. */
+.workspace-root {
+  --foreground: var(--text-primary);
+  --muted: var(--text-muted);
+  --border: var(--border-subtle);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Cube background/background, Work core loop verified 2026-12-02.
+ * Scope the existing semantic to page content, not navigation or cards.
+ * Surface-based cards keep their own elevation; canvas compatibility is unchanged.
+ */
+.workspace-root .workspace-mode-region:not(.workspace-mode-sidebar),
+.settings-content {
+  --background: #ffffff;
+  --mode-layer-background: var(--background);
+}
+html.dark
+  .workspace-root
+  :is(.workspace-mode-region:not(.workspace-mode-sidebar)),
+html.dark .settings-content {
+  --background: #171717;
+}
+
+.workspace-root .workspace-sidebar {
+  --foreground: var(--text-primary);
+  --muted: var(--text-muted);
+  /* Cube Sidebar 24577:14303 / NavItem 23852:1546. */
+  /* Match the rendered Cube sidebar, not the older material note. */
+  --workspace-navigation-surface: light-dark(var(--background-secondary), var(--navigation-background));
+  --navigation-item-selected: var(--surface-primary-selected);
+  --cube-navigation-hover: var(--surface-primary-selected);
+  --cube-navigation-pressed: var(--surface-primary-selected);
+  max-width: none;
+  padding: 0 8px 8px;
+  /* Paint the cube resize edge inside the rail without stealing content width. */
+  box-shadow: inset -1px 0 var(--surface-primary-selected);
+  background: var(--workspace-navigation-surface);
+}
+
+.workspace-root .workspace-titlebar {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  min-height: 40px;
+  padding-left: 76px;
+}
+
+.workspace-window-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-windows] .workspace-root .workspace-titlebar {
+  padding-left: 0;
+}
+
+html[data-windows] .workspace-root .workspace-window-tools {
+  margin-left: 0;
+}
+
+.workspace-root .workspace-icon-button {
+  position: static;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--foreground);
+}
+
+.workspace-root .workspace-mode-switch {
+  align-self: flex-start;
+  width: 127px;
+  height: 32px;
+  margin: 0 0 12px;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 999px;
+  /* Segment 23840:44817 uses an 8% foreground fill over the sidebar. */
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+.workspace-root .workspace-mode-switch > button {
+  flex: none;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: light-dark(var(--action-pressed), var(--foreground));
+}
+
+.workspace-root .workspace-mode-switch > button[aria-pressed="true"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.workspace-root .workspace-mode-switch > button:first-of-type { width: 73px; }
+.workspace-root .workspace-mode-switch > button:last-of-type { width: 48px; }
+.workspace-root .workspace-mode-switch[data-mode="chat"] > button:first-of-type { width: 51px; }
+.workspace-root .workspace-mode-switch[data-mode="chat"] > button:last-of-type { width: 70px; }
+
+.workspace-root .workspace-mode-pill {
+  inset: 2px auto 2px 2px;
+  width: 73px;
+  border-radius: 999px;
+  background: var(--workspace-mode-segment);
+  box-shadow: none;
+}
+
+.workspace-root .workspace-navigation {
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.workspace-root .workspace-navigation[data-mode="chat"] { gap: 8px; }
+
+.workspace-root .workspace-navigation > button,
+.workspace-root .workspace-sidebar-footer > button {
+  height: 32px;
+  min-height: 32px;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  line-height: 20px;
+}
+
+.workspace-root .workspace-sections {
+  --sidebar-row-gap: 6px;
+  gap: 12px;
+  margin-right: -8px;
+  padding-right: 8px;
+  scrollbar-gutter: auto;
+}
+
+/* Group membership does not add a second indent after the leading icon slot. */
+.workspace-root .workspace-sections .workspace-project,
+.workspace-root .workspace-sections .chat-group-sessions {
+  --sidebar-session-title-offset: calc(8px + 16px + var(--sidebar-row-gap));
+  --sidebar-local-session-title-offset: var(--sidebar-session-title-offset);
+}
+
+.workspace-root .workspace-sections h2 {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 0 2px;
+  line-height: 20px;
+}
+
+.workspace-root .workspace-projects-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.workspace-root .workspace-projects-heading h2 {
+  color: var(--text-secondary);
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.workspace-root .workspace-projects-heading > button {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.workspace-root .workspace-projects-heading > button:is(:hover, :focus-visible:where([data-keyboard] *)) {
+  color: var(--foreground);
+}
+
+.workspace-root .workspace-projects-heading > button {
+  top: 4px;
+  right: 4px;
+  opacity: 0;
+}
+
+.workspace-root .workspace-projects-heading .sidebar-section-chevron {
+  opacity: 0;
+}
+
+.workspace-root .workspace-projects-heading:is(:hover, :focus-within:where([data-keyboard] *)) > button,
+.workspace-root .workspace-projects-heading:is(:hover, :focus-within:where([data-keyboard] *)) .sidebar-section-chevron {
+  opacity: 1;
+}
+
+.workspace-root .workspace-project-row,
+.workspace-root .workspace-session-row,
+.workspace-root .workspace-sections [data-chat-session],
+.workspace-root .workspace-sections [data-chat-group] > .group {
+  height: 32px;
+  min-height: 32px;
+  margin-bottom: 2px;
+  border-radius: 8px;
+}
+
+.workspace-root .workspace-project-row > button:first-child,
+.workspace-root .workspace-session-row > button:not([aria-haspopup="menu"]),
+.workspace-root
+  .workspace-sections
+  [data-chat-session]
+  > button:not([aria-haspopup="menu"]),
+.workspace-root
+  .workspace-sections
+  [data-chat-group]
+  > .group
+  > button:not([aria-haspopup="menu"]) {
+  height: 32px;
+  gap: var(--sidebar-row-gap, 6px);
+  line-height: 20px;
+  border-radius: 8px;
+}
+
+/* Keep the navigation fill consistent across primary rows and session rows. */
+.workspace-root .workspace-navigation > button:not([aria-current="page"]):hover {
+  background: var(--cube-navigation-hover);
+}
+.workspace-root .workspace-navigation > button:not([aria-current="page"]):active {
+  background: var(--cube-navigation-pressed);
+}
+.workspace-root .workspace-navigation > button[aria-current="page"],
+.workspace-root :is(.workspace-session-row, [data-chat-session]) button[aria-current="page"] {
+  font-weight: 500;
+}
+.workspace-root .workspace-navigation > button[aria-current="page"]:hover {
+  background: var(--navigation-item-selected);
+}
+
+/* Reserve the trailing menu slot only while its control is visible. */
+.workspace-root .workspace-session-row > button:not([aria-haspopup="menu"]) {
+  padding-right: 8px;
+}
+
+.workspace-root .workspace-session-row:is(:hover, :focus-within:where([data-keyboard] *), :has([aria-expanded="true"]))
+  > button:not([aria-haspopup="menu"]) {
+  padding-right: 32px;
+}
+
+.workspace-root
+  :is(.workspace-session-row, [data-chat-session]):has([aria-current="page"]) {
+  background: var(--navigation-item-selected, var(--bg-selected));
+}
+
+.workspace-root
+  :is(.workspace-session-row, [data-chat-session]):not(:has([aria-current="page"])):hover {
+  background: var(--cube-navigation-hover, var(--bg-hover));
+}
+
+[data-sidebar-hover-held]
+  .workspace-session-row:not(:has([aria-current="page"])):hover {
+  background: transparent;
+}
+
+[data-sidebar-hover-held]
+  .workspace-row-actions
+  > button:not(:focus-visible:where([data-keyboard] *), [aria-expanded="true"]) {
+  opacity: 0;
+}
+
+.workspace-root
+  :is(.workspace-session-row, [data-chat-session]):not(
+    :has([aria-current="page"])
+  ):active {
+  background: var(--cube-navigation-pressed, var(--bg-hover));
+}
+
+.workspace-root .workspace-sidebar-footer {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.workspace-root .workspace-sidebar-footer > .workspace-sidebar-doctor {
+  flex: 0 0 100%;
+}
+
+.workspace-root .workspace-sidebar-footer > .workspace-connect-phone {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+.workspace-connect-phone > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-root .workspace-sidebar-footer > .workspace-sidebar-settings {
+  margin-inline-start: auto;
+  cursor: pointer;
+  width: 32px;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+}
+
+.workspace-root
+  :is(
+    .workspace-icon-button,
+    .workspace-navigation > button,
+    .workspace-sidebar-footer > button
+  ):hover {
+  background: var(--cube-navigation-hover, var(--bg-hover));
+}
+
+.workspace-root
+  :is(
+    .workspace-navigation > button,
+    .workspace-sidebar-footer > button
+  ):active {
+  background: var(--cube-navigation-pressed, var(--bg-hover));
+}
+
+.cube-workspace-icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.cube-workspace-icon {
+  display: block;
+  flex: none;
+  max-width: none;
+  filter: brightness(0);
+}
+
+html.dark .cube-workspace-icon {
+  filter: brightness(0) invert(0.96);
+}
+
+.workspace-root .workspace-conversation-header-shell {
+  height: 40px;
+  flex: 0 0 40px;
+  border: 0;
+  background: var(--background);
+}
+
+.workspace-root .workspace-conversation-header,
+.workspace-root .chat-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 0;
+  background: var(--background);
+}
+
+.workspace-root .chat-titlebar {
+  padding: 0;
+}
+
+.workspace-root .workspace-conversation-header {
+  padding-right: calc(12px + 100vw - env(titlebar-area-width, 100vw));
+}
+
+.workspace-root .cube-conversation-menu .workspace-row-actions > button {
+  width: 32px;
+  height: 32px;
+  opacity: 1;
+  border-radius: 999px;
+}
+
+.workspace-root .workspace-conversation-sidebar-closed{
+  padding-left: 82px;
+}
+
+html[data-windows] .workspace-root .workspace-conversation-sidebar-closed {
+  /* Center the 32px expand button over the 24px collapse button in the 6px sidebar inset. */
+  padding-left: 2px;
+}
+
+.workspace-root .workspace-conversation-title {
+  max-width: 256px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+
+.workspace-root .chat-titlebar .workspace-conversation-title {
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* The identity follows the pane edge, not the centered transcript column. */
+.workspace-root .workspace-conversation-leading {
+  flex: 1;
+  top: 0;
+}
+
+.workspace-root .workspace-sidebar-expand-button,
+.workspace-root .chat-titlebar button {
+  position: static;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+}
+
+.workspace-root .workspace-conversation-panel-toggle {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+}
+
+/* Work/ConversationHeader 25193:63416, compact controls and regular title. */
+.workspace-root
+  .workspace-conversation-header-shell
+  .workspace-conversation-header {
+  padding-block: 8px;
+}
+.workspace-root
+  .workspace-conversation-header-shell
+  :is(
+    .workspace-sidebar-expand-button,
+    .workspace-conversation-panel-toggle,
+    .workspace-row-actions > button
+  ) {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+}
+.workspace-root
+  .workspace-conversation-header-shell
+  .workspace-conversation-title {
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.workspace-root .conversation-header-status {
+  flex: none;
+  height: 20px;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.workspace-root .conversation-header-status-idle {
+  background: var(--status-neutral-bg);
+  color: var(--text-secondary);
+}
+
+.workspace-root .conversation-header-status-active {
+  background: var(--status-info-bg);
+  color: var(--status-info);
+}
+
+.workspace-root .conversation-header-status-warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.workspace-root .conversation-header-status-success {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.workspace-root .conversation-header-status-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.workspace-root .workspace-glow {
+  display: none;
+}
+
+.workspace-root .chat-home {
+  padding: 96px 24px;
+  scrollbar-gutter: stable both-edges;
+}
+
+.workspace-root .chat-home-content {
+  height: auto;
+  width: 640px;
+  max-width: 100%;
+  padding: 0;
+  gap: 24px;
+}
+
+.workspace-root .chat-home-editor {
+  padding: 0;
+}
+
+.workspace-root .chat-home .workspace-hero-title {
+  height: auto;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.workspace-root .workspace-editor-surface {
+  border: 1px solid var(--border-subtle-default);
+  border-radius: 24px;
+  padding: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 4%);
+}
+
+.workspace-root .workspace-editor-surface:not([data-dragging="true"]) {
+  background: var(--field-composer-background);
+}
+
+.workspace-root .workspace-editor-surface > .border-dashed {
+  border-radius: inherit;
+}
+
+.workspace-root
+  .workspace-composer
+  :is(
+    [data-testid="composer-markdown-editor"],
+    [data-testid="composer-sending-placeholder"]
+  ) {
+  padding-inline: 0;
+  min-height: 44px;
+  font: 14px/20px var(--font-sans);
+  color: var(--text-primary);
+}
+
+.workspace-root
+  .workspace-composer
+  [data-testid="composer-markdown-editor"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* PromptInput 23877:2107: 12px insets, 16px gap, 24px toolbar.
+ * Keep every control at 24px, including hover, on the same optical centerline. */
+.workspace-root .workspace-composer-actions {
+  height: 24px;
+  margin-top: 16px;
+  align-items: flex-end;
+}
+
+.workspace-root .workspace-composer-actions > div {
+  align-items: flex-end;
+}
+
+.workspace-root
+  .workspace-composer
+  .composer-model
+  .work-model-picker-trigger.button,
+.workspace-root .workspace-composer .workspace-model-setup {
+  height: 24px;
+  min-height: 24px;
+}
+
+.workspace-root .workspace-attachment {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  border-radius: 999px;
+}
+
+.workspace-root .workspace-composer .workspace-send {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+}
+
+.workspace-root .chat-composer {
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 8px 8px 8px 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--surface-shadow);
+}
+
+.workspace-root .chat-composer-row {
+  gap: 12px;
+}
+
+.workspace-root .chat-composer-input {
+  gap: 12px;
+}
+
+.workspace-root .chat-attach {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+}
+
+.workspace-root .chat-composer-actions {
+  height: 28px;
+  gap: 12px;
+}
+
+.workspace-root .chat-editor {
+  font: 14px/24px var(--font-sans);
+  color: var(--text-primary);
+  border-radius: 0;
+}
+
+.workspace-root .chat-editor::placeholder {
+  color: var(--ui-placeholder);
+}
+
+.workspace-root .chat-editor:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.workspace-root .chat-model .workspace-select-trigger,
+.workspace-root .chat-model-setup {
+  height: 28px;
+  min-height: 28px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  line-height: 20px;
+}
+
+.workspace-root .chat-composer .chat-send,
+.workspace-root .workspace-composer .workspace-send {
+  background: var(--action-primary);
+  color: var(--text-on-accent);
+  box-shadow: none;
+}
+
+.workspace-root .chat-composer .chat-send {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+}
+
+.workspace-root .chat-composer .chat-send:not(:disabled):hover,
+.workspace-root
+  .workspace-composer
+  .workspace-send:not([data-disabled="true"]):hover {
+  background: var(--action-hover);
+  color: var(--text-on-action-hover);
+}
+
+.workspace-root .chat-composer .chat-send:not(:disabled):active,
+.workspace-root
+  .workspace-composer
+  .workspace-send:not([data-disabled="true"]):active {
+  background: var(--action-pressed);
+  color: var(--text-on-accent);
+}
+
+.workspace-root .chat-composer .chat-send:disabled:not(.model-configured),
+.workspace-root .chat-composer .chat-send.model-missing,
+.workspace-root .workspace-composer .workspace-send[data-disabled="true"] {
+  background: var(--disabled-background);
+  opacity: 1;
+}
+
+html[data-theme="dark"] .workspace-root .chat-composer .chat-send.model-configured:disabled {
+  background: var(--disabled-background);
+}
+
+.workspace-root .chat-send .cube-workspace-send-icon,
+.workspace-root .workspace-send .cube-workspace-send-icon {
+  filter: brightness(0) invert(1);
+}
+
+html.dark
+  .workspace-root
+  :is(.chat-composer .chat-send, .workspace-composer .workspace-send)
+  .cube-workspace-send-icon {
+  filter: brightness(0);
+}
+
+.workspace-root .chat-send:disabled:not(.model-configured) .cube-workspace-send-icon,
+.workspace-root .chat-send.model-missing .cube-workspace-send-icon {
+  filter: brightness(0);
+  opacity: 0.35;
+}
+
+html.dark
+  .workspace-root
+  :is(
+    .chat-send:disabled:not(.model-configured),
+    .chat-send.model-missing
+  )
+  .cube-workspace-send-icon {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 900px) {
+  .workspace-root .chat-home {
+    padding-block: 72px;
+  }
+  .workspace-root .chat-home .workspace-hero-title {
+    font-size: 26px;
+    line-height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .workspace-mode-switch > button {
+    transition: none;
+  }
+}
+
+/* NavItem leading slot: the 12px status glyph is centered in a 16px column. */
+.sidebar-session-status {
+  position: absolute;
+  inset-inline-start: 8px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: var(--foreground);
+  pointer-events: none;
+}
+
+.sidebar-session-glyph {
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  mask: var(--sidebar-glyph) center / auto no-repeat;
+}
+.sidebar-session-alert {
+  --sidebar-glyph: url("../assets/sidebar/status-alert.svg");
+}
+.sidebar-session-done {
+  --sidebar-glyph: url("../assets/sidebar/status-done.svg");
+}
+
+.sidebar-session-loader {
+  display: grid;
+  grid-template-columns: repeat(3, 2.25px);
+  grid-auto-rows: 2.25px;
+  gap: 1.125px;
+}
+
+.sidebar-session-loader > span {
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-session-loader > span {
+    animation: sidebar-pixel-drive 650ms steps(1, end) infinite;
+  }
+  .sidebar-session-loader > span:nth-child(4) {
+    animation-delay: 90ms;
+  }
+  .sidebar-session-loader > span:nth-child(2),
+  .sidebar-session-loader > span:nth-child(8) {
+    animation-delay: 180ms;
+  }
+  .sidebar-session-loader > span:nth-child(5) {
+    animation-delay: 270ms;
+  }
+  .sidebar-session-loader > span:nth-child(3),
+  .sidebar-session-loader > span:nth-child(9) {
+    animation-delay: 360ms;
+  }
+  .sidebar-session-loader > span:nth-child(6) {
+    animation-delay: 450ms;
+  }
+}
+@keyframes sidebar-pixel-drive {
+  0% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 0.45;
+  }
+  28%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.workspace-root .workspace-conversation-leading .workspace-conversation-title {
+  min-width: 0;
+}
+.workspace-root
+  .workspace-conversation-leading
+  :is(.cube-conversation-menu, .conversation-header-status) {
+  flex-shrink: 0;
+}
+
+/* Keep selected navigation states after generic hover/active rules. */
+.workspace-root .workspace-navigation > button[aria-current="page"]:is(:hover, :active) {
+  background: var(--navigation-item-selected);
+}

@@ -1,0 +1,27 @@
+.fw-html-preview {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.fw-html-preview[hidden],
+.fw-html-document[hidden] {
+  display: none;
+}
+
+.fw-html-preview iframe {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+  background: white;
+}
+
+.fw-html-document {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}

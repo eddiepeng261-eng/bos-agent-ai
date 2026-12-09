@@ -1,0 +1,452 @@
+@import "./WorkTurnChanges.css";
+@import "./cube-request-cards.css";
+@import "./work-text-shimmer.css";
+@import "./work-conversation-refinement.css";
+@import "./work-process-polish.css";
+@import "./work-tool-output.css";
+
+/* Cube Work: ActionApproval, InputRequest and ChatTool surfaces.
+ * Keep the existing request ownership, permission choices and execution states. */
+.workspace-root .approval-bar-wrap .approval-bar {
+  padding: 16px;
+  border-color: var(--border-subtle);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px -4px var(--cube-overlay-shadow);
+}
+.workspace-root .approval-bar-wrap {
+  width: min(832px, calc(100% - 48px));
+}
+.workspace-root .request-composer-request .approval-bar-wrap {
+  width: 100%;
+}
+.workspace-root .approval-bar-tool-row {
+  gap: 12px;
+}
+.workspace-root
+  :is(
+    .approval-bar-tool,
+    .approval-bar-context,
+    .approval-bar-reason,
+    .approval-bar-detail-label
+  ) {
+  color: var(--text-secondary);
+}
+.workspace-root .approval-bar-details-toggle {
+  color: var(--text-primary);
+}
+.workspace-root .approval-bar-details-toggle > .cube-icon {
+  display: none;
+}
+.workspace-root .approval-bar-deny {
+  order: -1;
+}
+.workspace-root .approval-bar-tool {
+  font-size: 14px;
+}
+.workspace-root .approval-bar-title {
+  margin-top: 12px;
+  line-height: 20px;
+}
+.workspace-root .approval-bar-preview {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  background: var(--background);
+  color: var(--text-primary);
+}
+.workspace-root .approval-bar-reason {
+  font-size: 14px;
+  line-height: 20px;
+}
+.workspace-root .approval-bar-detail-row {
+  font-size: 14px;
+  line-height: 24px;
+}
+.workspace-root .approval-bar-detail-label {
+  width: 116px;
+  font-size: 14px;
+}
+.workspace-root .approval-bar-input {
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.workspace-root .approval-bar-actions-row {
+  min-height: 32px;
+  gap: 12px;
+}
+.workspace-root .approval-bar-actions {
+  gap: 8px;
+}
+.workspace-root .approval-bar-details-toggle,
+.workspace-root .approval-bar-action {
+  height: 32px;
+  min-height: 32px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.workspace-root .approval-bar-details-toggle {
+  border-color: transparent;
+  background: transparent;
+}
+.workspace-root .approval-bar-details-toggle:hover {
+  background: var(--bg-hover);
+}
+.workspace-root .approval-bar-approve-group {
+  height: 32px;
+  gap: 0;
+  border-radius: 999px;
+  background: var(--action-primary);
+}
+.workspace-root .approval-bar-approve-main.btn-primary,
+.workspace-root .approval-scope-trigger {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 0;
+  background: var(--action-primary);
+  color: var(--text-on-accent);
+}
+.workspace-root .approval-scope-trigger {
+  width: 32px;
+  min-width: 32px;
+}
+.workspace-root .approval-bar-approve-main.btn-primary:enabled:hover,
+.workspace-root
+  .approval-scope-trigger:not(:disabled, [data-disabled]):is(
+    :hover,
+    [data-hovered="true"],
+    [data-open="true"]
+  ) {
+  background: var(--action-hover);
+  color: var(--text-on-action-hover);
+}
+.workspace-root .approval-bar-approve-main.btn-primary:enabled:active,
+.workspace-root .approval-scope-trigger:not(:disabled, [data-disabled]):active {
+  background: var(--action-pressed);
+  color: var(--text-on-accent);
+}
+.workspace-root .request-composer-question {
+  padding: 16px;
+  border-color: var(--border-subtle);
+  border-radius: 24px;
+  background: light-dark(var(--surface), var(--surface-secondary));
+  box-shadow: 0 8px 24px -4px var(--cube-overlay-shadow);
+}
+.workspace-root .question-choice-options {
+  gap: 6px;
+}
+.workspace-root .question-choice-option {
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.workspace-root .question-choice-copy {
+  gap: 4px;
+}
+.workspace-root .question-choice-description {
+  line-height: 16px;
+}
+.workspace-root .question-choice-submit,
+.workspace-root .question-choice-cancel {
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.workspace-root .question-choice-submit {
+  min-width: 0;
+  background: var(--action-primary);
+  color: var(--text-on-accent);
+}
+.workspace-root .question-choice-submit:enabled:hover {
+  background: var(--action-hover);
+  color: var(--text-on-action-hover);
+}
+.workspace-root .question-choice-submit:enabled:active {
+  background: var(--action-pressed);
+  color: var(--text-on-accent);
+}
+.workspace-root .question-choice-cancel:enabled:hover {
+  background: var(--bg-hover);
+}
+.workspace-root .conversation-assistant-message .conversation-tool {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 24px;
+}
+.workspace-root
+  .conversation-assistant-message
+  :is(.conversation-tool-trigger, .process-summary-row, .thinking-row-header) {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.workspace-root .conversation-assistant-message .conversation-tool-content {
+  border-top: 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+.workspace-root .conversation-tool-output,
+.workspace-root .conversation-tool-data > pre {
+  border-radius: 4px;
+}
+@media (max-width: 720px) {
+  .workspace-root .approval-bar-detail-label {
+    width: auto;
+  }
+}
+
+/* Work uses the same neutral message surface and optical rhythm as Chat. */
+.workspace-root
+  .workspace-canvas
+  :is(.conversation-user-message, .conversation-assistant-message) {
+  --conversation-foreground: var(--text-primary);
+  --conversation-muted: var(--text-muted);
+  --conversation-border: var(--cube-border-primary);
+  --conversation-surface: var(--bg-surface-secondary);
+}
+.workspace-root .workspace-canvas .conversation-user-message {
+  --conversation-surface: var(--surface-accent-secondary);
+}
+.workspace-root .workspace-canvas .conversation-user-content {
+  max-width: min(672px, 100%);
+  border-radius: 24px;
+  padding: 12px 16px;
+  line-height: 24px;
+}
+.workspace-root .conversation-message-meta {
+  min-height: 24px;
+}
+.workspace-root .conversation-message-meta .conversation-message-action {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+}
+.workspace-root .conversation-message-actions {
+  gap: 8px;
+}
+.workspace-root .conversation-message-time:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.workspace-root .conversation-message-meta .doctor-feedback-legacy-icon {
+  display: none;
+}
+.workspace-root .conversation-message-meta .doctor-feedback-cube-icon {
+  display: inline-block;
+}
+.workspace-root .conversation-jump-latest {
+  white-space: nowrap;
+  color: var(--foreground);
+}
+.workspace-root .conversation-jump-latest:enabled:hover {
+  color: var(--foreground);
+  background: var(--bg-hover);
+  border-color: var(--border-control);
+}
+.workspace-root .process-summary-row {
+  flex-wrap: nowrap;
+}
+.workspace-root .process-tool-count {
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.workspace-root .approval-bar-footnote {
+  font-size: 12px;
+  line-height: 16px;
+}
+.workspace-root .markdown-file-reference {
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 24px;
+}
+.workspace-root .markdown-file-reference:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.workspace-root .conversation-process > .transcript-disclosure-body {
+  padding-top: 4px;
+}
+.workspace-root .conversation-process .conversation-tool {
+  margin-block: 0;
+}
+.workspace-root
+  .conversation-process
+  :is(.conversation-tool-trigger, .thinking-row-header, .thinking-row-compact) {
+  min-height: 28px;
+  padding: 4px 0;
+  flex-wrap: nowrap;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.workspace-root
+  .conversation-process
+  .conversation-tool-trigger
+  > .shrink-0.font-medium {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-root .conversation-tool-trigger > :not(:first-child) {
+  order: 3;
+}
+.workspace-root .conversation-tool-trigger > .conversation-tool-name {
+  order: 1;
+}
+.workspace-root .conversation-tool-trigger > .conversation-tool-caret {
+  order: 2;
+  margin-left: 0;
+  mask-image: url("../assets/cube-icons/caret-right.svg");
+}
+.workspace-root .process-narration-icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.workspace-root .process-narration-caret {
+  order: 1;
+  flex-shrink: 0;
+  mask-image: url("../assets/cube-icons/caret-right.svg");
+}
+html.dark:has(.workspace-root .approval-bar) .approval-scope-popover {
+  background: var(--surface-tertiary);
+  border-color: var(--border-subtle);
+  box-shadow: 0 8px 24px -4px var(--cube-overlay-shadow);
+}
+html.dark:has(.workspace-root .approval-bar)
+  .approval-scope-list
+  [role="option"][data-hovered="true"] {
+  background: color-mix(in srgb, var(--foreground) 8%, var(--surface-tertiary));
+}
+.work-activity-lane {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 16px;
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+/* Float only the control, never reserve an opaque full-width transcript lane. */
+.workspace-root .work-activity-lane:empty {
+  display: none;
+}
+.workspace-root .work-activity-cue {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  max-width: calc(100% - 16px);
+  padding: 5px 12px;
+  border: 1px solid var(--border-control);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px var(--cube-overlay-shadow);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+.workspace-root .work-activity-cue > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workspace-root .work-activity-cue:enabled:active {
+  background: var(--bg-hover);
+}
+.workspace-root .work-activity-cue:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .workspace-root .work-activity-cue {
+    border-color: ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+  }
+}
+/* Visibility probe only: insertion/removal must not change reply height. */
+.work-live-anchor {
+  position: absolute;
+  display: block;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .workspace-root
+    :is(.conversation-tool-caret, .conversation-jump-latest) {
+    transition: none;
+  }
+}
+
+/* Split panes can be narrow even on a large desktop. Decision actions wrap
+ * rather than becoming a clipped horizontal strip. */
+@container workspace-conversation (max-width: 420px) {
+  .workspace-root .approval-bar-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .workspace-root .approval-bar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+  .workspace-root .approval-bar-detail-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .workspace-root .approval-bar-detail-label {
+    width: auto;
+  }
+  .workspace-root .approval-bar-details-toggle {
+    align-self: flex-start;
+  }
+  .workspace-root .question-choice-actions {
+    flex-wrap: wrap;
+  }
+  .workspace-root .work-start h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+@container workspace-composer (max-width: 280px) {
+  .workspace-root .workspace-composer-actions > div:last-child {
+    min-width: 0;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .workspace-root .workspace-composer .workspace-model-setup {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1;
+  }
+  .workspace-root .workspace-composer .workspace-model-setup > .truncate {
+    min-width: 0;
+  }
+  .workspace-root .workspace-composer .workspace-send {
+    flex-shrink: 0;
+  }
+}

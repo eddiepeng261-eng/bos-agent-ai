@@ -1,0 +1,505 @@
+.integrations-tabs,
+.settings-integrations .skills-main-tabs,
+.settings-integrations .skills-status-filter {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  height: auto;
+  gap: 2px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+}
+.integrations-tabs {
+  margin-bottom: 24px;
+}
+.integrations-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.integrations-header-actions .settings-action,
+.mcp-toolbar .settings-action {
+  border-radius: 999px;
+}
+.settings-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-control);
+  border-radius: 999px;
+  background: var(--bg-surface);
+}
+.settings-search:focus-within:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.settings-search img {
+  flex: none;
+}
+html.dark .settings-search img {
+  filter: invert(1);
+}
+.settings-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+}
+.settings-search input::placeholder {
+  color: var(--field-placeholder);
+}
+.mcp-toolbar .settings-search {
+  flex: 1 1 240px;
+}
+.mcp-list-title {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.mcp-server-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (max-width: 740px) {
+  .mcp-server-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.settings-integrations [data-testid="mcp-page"] > .settings-empty-state {
+  align-items: flex-start;
+  padding: 20px;
+  min-height: 0;
+  text-align: left;
+  border: 1px solid var(--cube-group-border, var(--border-subtle));
+  border-radius: var(--cube-radius-group, 24px);
+}
+.integrations-tabs button,
+.settings-integrations .skills-main-tabs button,
+.settings-integrations .skills-status-filter button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.integrations-tabs button[aria-selected="true"],
+.settings-integrations .skills-main-tabs button[aria-selected="true"],
+.settings-integrations .skills-status-filter button[aria-selected="true"] {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.settings-integrations .skills-main-tabs {
+  margin: 0;
+}
+.settings-integrations .skills-main-tabs button[aria-selected="true"]::after {
+  content: none;
+}
+.settings-integrations .skills-tab-count {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font-size: inherit;
+}
+.settings-integrations .skills-toolbar {
+  margin: 24px 0;
+  gap: 12px;
+}
+.settings-integrations .skills-search {
+  width: 100%;
+  flex: 1;
+  border-radius: 999px;
+  padding: 0 12px;
+  height: 32px;
+  background: var(--bg-surface);
+}
+.settings-integrations .skills-toolbar-actions button {
+  border-radius: 999px;
+  box-shadow: none;
+}
+.settings-integrations .skills-empty,
+.settings-integrations .settings-empty-state {
+  padding: 48px;
+  border-radius: 16px;
+}
+.settings-integrations .skills-empty {
+  gap: 12px;
+  border: 0;
+  background: var(--settings-group-bg);
+}
+.settings-integrations .skills-empty > div {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+}
+.settings-integrations .skills-empty strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.settings-integrations .skills-empty span {
+  font-size: 12px;
+  line-height: 16px;
+}
+.settings-integrations .skills-collection-empty {
+  justify-items: start;
+  padding: 32px;
+  text-align: left;
+  border: 1px solid var(--cube-group-border, var(--border-subtle));
+  border-radius: var(--cube-radius-group, 24px);
+}
+.skills-collection-empty .skills-secondary-button {
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font-size: 13px;
+}
+.settings-integrations .skills-empty img,
+.settings-integrations .settings-empty-icon img {
+  display: block;
+}
+.settings-integrations .settings-empty-icon {
+  margin: 0;
+}
+.settings-integrations .settings-empty-state h3 {
+  font-size: 14px;
+  line-height: 20px;
+}
+.settings-integrations .settings-empty-state p,
+.settings-integrations .settings-supporting-copy {
+  font-size: 12px;
+  line-height: 16px;
+}
+.settings-integrations .settings-empty-state .btn {
+  min-height: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.figma-connection {
+  padding: 20px;
+  border-radius: 4px;
+  background: var(--bg-canvas);
+}
+.figma-connection-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.figma-connection-content p {
+  margin: 0;
+}
+.figma-connection-status {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.figma-connection-copy {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.figma-connection-copy + .figma-connection-copy {
+  margin-top: -8px;
+}
+.figma-connection-storage {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+@media (max-width: 720px) {
+  .settings-integrations .skills-toolbar {
+    flex-wrap: wrap;
+  }
+  .settings-integrations .skills-search {
+    min-width: 100%;
+  }
+}
+
+/* Discover catalog uses the settings group and compact row treatment. */
+.skills-discover .skills-category-tabs {
+  flex-wrap: wrap;
+  gap: 8px 4px;
+  overflow: visible;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.skills-discover .skills-category-tabs button {
+  min-height: 24px;
+  padding: 0 8px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.skills-discover .skills-category-tabs button[aria-selected="true"] {
+  border-color: light-dark(#75757f, #aaaab4);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+.skills-discover .skills-results-heading {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+.skills-discover .skills-results-heading h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.skills-discover .skills-results-heading p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.skill-catalog-rows {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--settings-group-bg);
+}
+.skill-catalog-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+}
+.skill-catalog-row + .skill-catalog-row {
+  border-top: 1px solid
+    color-mix(in srgb, var(--border-subtle) 35%, transparent);
+}
+.skill-catalog-copy {
+  flex: 1;
+  min-width: 0;
+}
+.skill-catalog-copy p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.skill-catalog-title {
+  display: block;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.skill-catalog-title:hover {
+  text-decoration: underline;
+}
+.skill-catalog-title:focus-visible:where([data-keyboard] *),
+.skill-catalog-install:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+.skill-catalog-install {
+  flex: none;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.skill-catalog-install:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.skill-catalog-install-progress {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+}
+.skill-catalog-install-progress > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.skill-catalog-install-progress > button {
+  font-size: inherit;
+}
+@media (max-width: 480px) {
+  .skill-catalog-row {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+}
+
+/* Tool collections use a common two-column card layout with real catalog data. */
+.settings-integrations .skills-page {
+  display: flex;
+  flex-direction: column;
+}
+.settings-integrations .skills-page > * {
+  order: 2;
+}
+.settings-integrations .skills-page > .skills-toolbar {
+  order: 0;
+  margin-top: 0;
+}
+.settings-integrations .skills-page > .skills-main-tabs {
+  order: 1;
+  margin-bottom: 28px;
+}
+.skills-discover .skill-catalog-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.skills-discover .skill-catalog-row {
+  min-width: 0;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--cube-radius-group, 24px);
+  background: var(--settings-group-bg);
+}
+.skills-discover .skill-catalog-row + .skill-catalog-row {
+  border-top: 1px solid var(--border-subtle);
+}
+.skill-catalog-brand {
+  display: flex;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  border-radius: 12px;
+}
+.skills-discover .skill-catalog-copy p {
+  font-size: 14px;
+  line-height: 24px;
+}
+.skills-discover .skill-catalog-copy p:last-child {
+  font-size: 12px;
+  line-height: 18px;
+  margin-top: 4px;
+}
+.skills-discover .skill-catalog-install {
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 4px 8px;
+}
+@container (max-width: 670px) {
+  .skills-discover .skill-catalog-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.skills-catalog-filters {
+  margin-bottom: 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.skills-catalog-filters summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.skills-catalog-filters[open] summary {
+  margin-bottom: 16px;
+}
+.skills-catalog-filters .skills-category-tabs {
+  margin-bottom: 0;
+}
+
+.skill-catalog-row {
+  cursor: pointer;
+}
+.skill-catalog-row:hover {
+  border-color: var(--border-control);
+}
+.skill-catalog-copy .skill-catalog-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.integrations-tabs-primary {
+  width: 100%;
+  gap: 24px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.integrations-tabs-primary button {
+  height: 44px;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+.integrations-tabs-primary button[aria-selected="true"] {
+  background: transparent;
+  border-bottom-color: var(--text-accent);
+}
+.integrations-tabs button:hover {
+  color: var(--text-primary);
+}
+.integrations-tabs button:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.settings-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.settings-search-clear:hover {
+  background: var(--bg-hover);
+}

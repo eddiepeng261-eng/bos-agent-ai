@@ -1,0 +1,166 @@
+/* Canonical permission menu/trigger styles. Keep confirmation dialog separate. */
+.cube-permission-control .permission-icon,
+.cube-permission-menu .permission-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+.cube-permission-control .permission-trigger-content .permission-icon {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+.permission-icon-hand {
+  mask-image: url("../assets/work-permissions/hand.svg");
+}
+.permission-icon-shield-check {
+  mask-image: url("../assets/work-permissions/shield-check.svg");
+}
+.permission-icon-shield-exclamation {
+  mask-image: url("../assets/work-permissions/shield-exclamation.svg");
+}
+.permission-icon-check {
+  mask-image: url("../assets/cube-icons/check.svg");
+}
+
+.workspace-composer .cube-permission-control .workspace-select-trigger {
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  height: 24px;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  box-shadow: none;
+}
+.permission-trigger-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.workspace-composer
+  .cube-permission-control
+  .workspace-select-trigger[data-permission-tier="auto"] {
+  color: var(--status-warning-accent);
+}
+.workspace-composer
+  .cube-permission-control
+  .workspace-select-trigger:not(
+    :disabled,
+    [aria-disabled="true"],
+    [data-disabled="true"]
+  ):is(:hover, [data-hovered="true"]) {
+  background: var(--cube-default-soft);
+}
+.workspace-composer
+  .cube-permission-control
+  .workspace-select-trigger:is(:focus-visible:where([data-keyboard] *), [data-focus-visible="true"]:where([data-keyboard] *)) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.permission-tier-popover.cube-permission-menu {
+  width: 400px;
+  min-width: 0;
+  max-width: calc(100vw - 32px);
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--overlay-shadow);
+  font-family: var(--font-sans);
+}
+.cube-permission-menu .permission-tier-title {
+  margin: 0 0 4px;
+  padding: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.cube-permission-menu .permission-tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+.cube-permission-menu .permission-tier-list [role="option"] {
+  min-height: 0;
+  border-radius: calc(16px - 4px);
+  padding: 8px;
+  margin: 0;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cube-permission-menu .permission-tier-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.cube-permission-menu .permission-tier-icon {
+  margin-top: 2px;
+  align-self: flex-start;
+  color: var(--text-primary);
+}
+.cube-permission-menu .permission-tier-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+}
+.cube-permission-menu .permission-tier-label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.cube-permission-menu .permission-tier-detail {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.cube-permission-menu
+  .permission-tier-option-warning
+  :is(.permission-tier-label, .permission-tier-detail) {
+  color: var(--status-warning-accent);
+}
+.cube-permission-menu [data-slot="list-box-item-indicator"] {
+  position: static;
+  translate: none;
+  transform: none;
+  margin-left: auto;
+  margin-top: 2px;
+  align-self: flex-start;
+  color: var(--text-primary);
+}
+
+.cube-permission-menu
+  .permission-tier-list
+  [role="option"][data-focus-visible="true"]:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.workspace-composer
+  .cube-permission-control
+  .workspace-select-trigger:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.45;
+}
+
+/* Permission menu warning/warning maps to the original Cube accent, not the darker accessibility foreground. */
+.workspace-composer .cube-permission-control
+  .workspace-select-trigger[data-permission-tier="auto"] .permission-icon,
+.cube-permission-menu .permission-tier-option-warning .permission-tier-icon {
+  color: var(--status-warning-accent);
+}

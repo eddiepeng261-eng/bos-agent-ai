@@ -1,0 +1,126 @@
+/* Layout follows Sidebar/home 24577:14303 (2026-11-06).
+ * Frosted material matches the Sidebar background update (2026-11-16). */
+.workspace-root .workspace-window-tools {
+  margin-left: auto;
+}
+.workspace-history {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.workspace-history > button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.workspace-history > button:disabled:hover {
+  background: transparent;
+}
+.workspace-root .workspace-navigation {
+  flex-shrink: 0;
+}
+.workspace-root .workspace-navigation:empty {
+  display: none;
+}
+.workspace-root .workspace-navigation > button {
+  font-weight: 400;
+  cursor: pointer;
+}
+.workspace-root .workspace-navigation > button[aria-current="page"] {
+  background: var(--navigation-item-selected);
+  font-weight: 400;
+}
+/* Solid surfaces remain the default on other platforms and older engines.
+ * macOS draws NSVisualEffectView behind the web contents. Keep only the
+ * navigation path transparent; all content pages retain their own surface. */
+@supports (backdrop-filter: blur(20px)) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+    html[data-native-navigation]:has(.workspace-root, .settings-shell),
+    html[data-native-navigation] body:has(.workspace-root, .settings-shell),
+    html[data-native-navigation] :is(.workspace-root, .settings-shell) {
+      background: transparent;
+    }
+    /* Match the visible Cube swatches while keeping subtle native transmission.
+     * AppKit remains the source of desktop blur. */
+    html[data-native-navigation] .workspace-root .workspace-sidebar {
+      background: color-mix(in srgb, var(--workspace-navigation-surface) 98%, transparent);
+      backdrop-filter: blur(20px) saturate(125%);
+      -webkit-backdrop-filter: blur(20px) saturate(125%);
+    }
+    html[data-native-navigation] .settings-sidebar {
+      /* Navigation hover and selected share the approved surface state. */
+      --navigation-item-selected: var(--workspace-navigation-item-fill, var(--surface-primary-selected));
+      --cube-navigation-hover: var(--navigation-item-selected);
+      --cube-navigation-pressed: var(--navigation-item-selected);
+      --text-muted: color-mix(
+        in srgb,
+        var(--text-primary) 55%,
+        var(--text-secondary)
+      );
+      /* Figma background-navigation resolves to 60% once, not twice.
+       * Native material plus blur approximates GLASS; refraction is not emulated. */
+      background: color-mix(in srgb, var(--workspace-navigation-surface, var(--navigation-background)) 60%, transparent);
+      backdrop-filter: blur(20px) saturate(125%);
+      -webkit-backdrop-filter: blur(20px) saturate(125%);
+    }
+    /* The lighter dark canvas needs brighter captions over a white backdrop. */
+    html[data-native-navigation][data-theme="dark"] .settings-sidebar {
+      --text-muted: color-mix(
+        in srgb,
+        var(--text-primary) 70%,
+        var(--text-secondary)
+      );
+    }
+    html[data-native-navigation] .workspace-root .workspace-mode-sidebar {
+      --mode-layer-background: transparent;
+    }
+  }
+}
+
+/* Work/Chat keep one edge at rest; the existing hit target paints its feedback. */
+.workspace-root .workspace-sidebar + .panel-edge-resizer::after {
+  left: auto;
+  right: 0;
+  background: transparent;
+  transform: none;
+}
+.workspace-root .workspace-sidebar + .panel-edge-resizer:is(:hover, .is-dragging)::after {
+  background: var(--cube-border-tertiary);
+}
+.workspace-root .workspace-sidebar + .panel-edge-resizer:focus-visible:where([data-keyboard] *)::after {
+  background: var(--focus-ring);
+}
+
+/* NavItem states use the approved unified hover/selected treatment.
+ * Item surfaces are independent of the frosted container material. */
+:root :is(
+      .workspace-navigation > button[aria-current="page"],
+      .settings-sidebar button[aria-current="page"],
+      .workspace-session-row:has([aria-current="page"]),
+      [data-chat-session]:has([aria-current="page"])
+    ):hover {
+      background: var(--navigation-item-selected);
+    }
+:root :is(
+      .workspace-navigation > button,
+      .workspace-sidebar-footer > button,
+      .settings-sidebar nav button,
+      .workspace-session-row,
+      [data-chat-session]
+    ):active {
+      background: var(--cube-navigation-pressed);
+    }
+
+/* NavGroup uses the same surface hover/pressed binding as NavItem. */
+.workspace-root :is(.workspace-project-row, [data-chat-group] > .group):hover {
+  background: var(--cube-navigation-hover);
+}
+.workspace-root :is(.workspace-project-row, [data-chat-group] > .group):active {
+  background: var(--cube-navigation-pressed);
+}
+
+@media (forced-colors: active) {
+  .workspace-root .workspace-navigation > button[aria-current="page"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

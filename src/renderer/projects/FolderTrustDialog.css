@@ -1,0 +1,17 @@
+.folder-trust-backdrop { z-index: 450; background: var(--mask); backdrop-filter: blur(2px); }
+.folder-trust-dialog.modal__dialog { position: relative; width: min(480px, calc(100vw - 32px)); max-width: none; gap: 0; padding: 24px 22px 20px; border-radius: 18px; background: var(--bg-surface); color: var(--text-primary); }
+.folder-trust-header { display: flex; justify-content: center; padding: 0; }
+.folder-trust-title { margin: 0; padding: 0 24px; text-align: center; font-size: 22px; line-height: 1.4; font-weight: 600; }
+.folder-trust-close { position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border: 0; background: transparent; color: var(--text-secondary); font-size: 24px; line-height: 1; cursor: pointer; }
+.folder-trust-body { display: flex; flex-direction: column; gap: 14px; padding: 18px 0 0; text-align: center; font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+.folder-trust-body p { margin: 0; }
+.folder-trust-path { overflow-wrap: anywhere; font-size: 13px; }
+.folder-trust-body .folder-trust-system { font-size: 12px; line-height: 1.6; }
+.folder-trust-body .folder-trust-error { color: var(--status-danger); font-size: 12px; }
+.folder-trust-actions { display: flex; flex-direction: column; gap: 10px; padding: 20px 0 0; }
+.folder-trust-actions button { width: 100%; min-height: 42px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.folder-trust-accept { border: 1px solid var(--text-primary); background: var(--text-primary); color: var(--bg-canvas); }
+.folder-trust-cancel { border: 1px solid var(--border-control); background: transparent; color: var(--text-primary); }
+.folder-trust-dialog button:focus-visible:where([data-keyboard] *) { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.folder-trust-dialog button:disabled { opacity: 0.55; cursor: wait; }
+@media (max-width: 480px) { .folder-trust-dialog.modal__dialog { padding: 22px 20px 18px; } .folder-trust-title { font-size: 20px; } }

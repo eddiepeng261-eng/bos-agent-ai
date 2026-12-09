@@ -1,0 +1,116 @@
+.plugins-page > .settings-search,
+.plugins-page > .integrations-tabs {
+  margin-bottom: 24px;
+}
+.plugins-heading {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.plugins-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+.plugins-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--cube-radius-group, 24px);
+  background: var(--settings-group-bg);
+}
+.plugins-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  overflow: hidden;
+}
+.plugins-brand img {
+  display: block;
+  flex-shrink: 0;
+}
+.plugins-copy {
+  flex: 1;
+  min-width: 0;
+}
+.plugins-copy h3 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.plugins-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plugins-action {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.plugins-action:hover:enabled {
+  background: var(--bg-hover);
+}
+.plugins-empty,
+.plugins-feedback {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+@container (max-width: 670px) {
+  .plugins-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.plugins-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+.plugins-action-icon[data-hovered="true"] {
+  background: var(--bg-hover);
+}
+.plugins-action:focus-visible:where([data-keyboard] *) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.plugins-page .integrations-header-actions .settings-search {
+  width: 260px;
+  flex: 1 1 160px;
+}
+.plugins-page .integrations-header-actions {
+  flex-wrap: wrap;
+}
+@container (max-width: 670px) {
+  .plugins-page .settings-title-row {
+    flex-wrap: wrap;
+  }
+  .plugins-page .integrations-header-actions {
+    width: 100%;
+  }
+}
