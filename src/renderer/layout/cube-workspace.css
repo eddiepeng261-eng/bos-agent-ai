@@ -274,14 +274,8 @@ html[data-windows] .workspace-root .workspace-window-tools {
 }
 
 .workspace-root .workspace-sidebar-footer {
-  flex-direction: row;
-  flex-wrap: wrap;
   gap: 2px;
   margin-top: 12px;
-}
-
-.workspace-root .workspace-sidebar-footer > .workspace-sidebar-doctor {
-  flex: 0 0 100%;
 }
 
 .workspace-root .workspace-sidebar-footer > .workspace-connect-phone {
@@ -295,15 +289,6 @@ html[data-windows] .workspace-root .workspace-window-tools {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.workspace-root .workspace-sidebar-footer > .workspace-sidebar-settings {
-  margin-inline-start: auto;
-  cursor: pointer;
-  width: 32px;
-  flex: none;
-  justify-content: center;
-  padding: 0;
 }
 
 .workspace-root
