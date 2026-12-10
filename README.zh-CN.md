@@ -2,9 +2,9 @@
 
 [English](README.md) · [中文官网](https://bosagent.cn/) · [Global Website](https://bosagent.ai/) · [官方下载](https://bosagent.cn/download) · [使用文档](https://bosagent.cn/docs) · [安全机制](https://bosagent.cn/security)
 
-**BosAgent Local** 是 [BosAgent](https://bosagent.cn/) 的 MIT 开源本地桌面版，基于 Electron、React 和 TypeScript 构建。你可以在自己的电脑上运行**本地 AI 智能体工作台**，直接管理项目目录与编码/工作流任务，并按需接入自己的模型服务（支持 Claude、GPT、Gemini、DeepSeek、通义千问 Qwen、Ollama 或任意 OpenAI 兼容端点）。应用随包携带固定版本的 Bun 和 Oh My Pi 运行时。
+**BosAgent Local** 是 [BosAgent - AI 智能助手](https://bosagent.cn/) 的 MIT 开源本地桌面核心，基于 Electron、React 和 TypeScript 构建。你可以在自己的电脑上运行**本地 AI 智能体工作台**，直接管理项目目录与编码/工作流任务，并按需接入自己的模型服务（支持 Claude、GPT、Gemini、DeepSeek、通义千问 Qwen、Ollama 或任意 OpenAI 兼容端点）。应用随包携带固定版本的 Bun 和 Oh My Pi 运行时。
 
-> 如需免编译官方安装包、端到端加密（E2EE）手机端远程审批（iOS / Android）或团队协作能力，请访问 [BosAgent 中文官网](https://bosagent.cn/)（[海外官网](https://bosagent.ai/)）。
+> 如需免编译官方安装包、端到端加密（E2EE）手机端远程控制与单次安全审批（iOS / Android）或团队协作能力，请访问 [BosAgent - AI 智能助手 中文官网](https://bosagent.cn/)（[海外官网 BosAgent](https://bosagent.ai/)）。
 
 ## 核心能力
 
