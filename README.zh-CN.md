@@ -1,8 +1,18 @@
-# BosAgent Local
+# BosAgent Local — 开源本地 AI 智能体桌面工作区
 
-BosAgent 是用 Electron、React 和 TypeScript 构建的桌面 AI 工作区。你可以在自己的电脑上管理会话、选择工作目录，并使用自己的模型连接。应用随包携带固定版本的 Bun 和 Oh My Pi。
+[English](README.md) · [中文官网](https://bosagent.cn/) · [Global Website](https://bosagent.ai/) · [官方下载](https://bosagent.cn/download) · [使用文档](https://bosagent.cn/docs) · [安全机制](https://bosagent.cn/security)
 
-[English](README.md)
+**BosAgent Local** 是 [BosAgent](https://bosagent.cn/) 的 MIT 开源本地桌面版，基于 Electron、React 和 TypeScript 构建。你可以在自己的电脑上运行**本地 AI 智能体工作台**，直接管理项目目录与编码/工作流任务，并按需接入自己的模型服务（支持 Claude、GPT、Gemini、DeepSeek、通义千问 Qwen、Ollama 或任意 OpenAI 兼容端点）。应用随包携带固定版本的 Bun 和 Oh My Pi 运行时。
+
+> 如需免编译官方安装包、端到端加密（E2EE）手机端远程审批（iOS / Android）或团队协作能力，请访问 [BosAgent 中文官网](https://bosagent.cn/)（[海外官网](https://bosagent.ai/)）。
+
+## 核心能力
+
+- **本地项目工作区**：在本机目录中直接开展 Chat 与 Work 双模式任务，会话记录与配置全部保存在本地数据目录。
+- **自带模型与密钥（BYO）**：自由接入主流云端模型 API、OpenAI 兼容中转或本地 Ollama 模型。
+- **可扩展智能体工具链**：内置 Skills、Experts、MCP 扩展、定时任务、浏览器与桌面操控、个人与项目分层记忆。
+- **文件与交付审阅**：支持在工作区内直接查看代码改动及 Office / PDF 本地预览。
+- **跨平台桌面端**：覆盖 macOS（Apple Silicon / Intel）、Windows x64 与 Linux x64（glibc）。
 
 ## 本地打包
 

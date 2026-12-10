@@ -1,8 +1,18 @@
-# BosAgent Local
+# BosAgent Local — Open-Source Local AI Agent & Desktop Workspace
 
-BosAgent is an Electron, React and TypeScript desktop workspace for AI-assisted work. Manage local conversations and project folders with your own model provider. Each build includes the pinned Bun and Oh My Pi runtime.
+[简体中文](README.zh-CN.md) · [Official Website](https://bosagent.ai/) · [中文官网](https://bosagent.cn/) · [Download](https://bosagent.ai/download) · [Documentation](https://bosagent.ai/docs) · [Security](https://bosagent.ai/security)
 
-[简体中文](README.zh-CN.md)
+**BosAgent Local** is the open-source (MIT) desktop edition of [BosAgent](https://bosagent.ai/) — an Electron, React, and TypeScript **local AI agent workspace** for coding and everyday workflows on macOS, Windows, and Linux. Run AI agents directly inside your local project folders with your own model provider (OpenAI, Claude, Gemini, DeepSeek, Qwen, Ollama, or any OpenAI-compatible endpoint). Each build includes the pinned Bun and Oh My Pi runtime.
+
+> Looking for signed pre-built installers, E2EE mobile remote approval (iOS & Android), or team workspaces? Visit the official [BosAgent website](https://bosagent.ai/) ([中文官网](https://bosagent.cn/)).
+
+## Key capabilities
+
+- **Local project workspace**: Run Chat and Work sessions directly against local folders, files, and toolchains, with all sessions and configuration stored locally.
+- **Bring your own model (BYO)**: Connect official providers, OpenAI-compatible endpoints, or local models such as Ollama with your own API keys.
+- **Extensible agent toolkit**: Built-in support for Skills, Experts, MCP servers, scheduled tasks, browser relay, computer use, and scoped project/global memory.
+- **Built-in document & code review**: Inspect workspace files, diffs, and local Office/PDF previews alongside agent runs.
+- **Cross-platform desktop app**: Runtime manifest covers macOS (Apple Silicon & Intel), Windows x64, and Linux x64 (glibc).
 
 ## Build a local application
 

@@ -4,8 +4,26 @@
   "private": true,
   "packageManager": "yarn@1.22.22",
   "type": "module",
-  "description": "A local desktop workspace for AI-assisted work",
+  "description": "Open-source local AI agent and desktop workspace for coding and workflows",
   "author": "Bosagent",
+  "homepage": "https://bosagent.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/secure-typex/bos-agent-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/secure-typex/bos-agent-ai/issues"
+  },
+  "keywords": [
+    "ai-agent",
+    "local-ai-agent",
+    "desktop-ai",
+    "coding-agent",
+    "mcp",
+    "electron",
+    "open-source",
+    "bosagent"
+  ],
   "main": "out/main/index.js",
   "engines": {
     "node": ">=22.19.0"
