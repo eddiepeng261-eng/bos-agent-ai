@@ -33,6 +33,13 @@ yarn pack:local
 
 在设置的模型页面连接自己的模型服务。Chat 和 Work 会话保存在本机，问题诊断可导出本地 ZIP。更新时从新版源码重新打包即可。
 
+## 架构与专题指南
+
+- **[开源本地核心 vs 完整版功能对比](https://bosagent.cn/open-source)**：MIT 开源桌面核心与官方签名安装包 + 手机端加密协同的能力边界对照。
+- **[本地 Ollama 桌面编程智能体指南](https://bosagent.cn/ollama)**：Mac 统一内存 / Windows 显存模型选型与 `localhost:11434` 零成本离线接入配置。
+- **[免 tmux 手机端到端加密远程审批方案](https://bosagent.cn/claude-code-remote)**：离开工位后通过配对手机逐字审批越界终端命令并核验 50 轮 Diff 回执。
+- **[主流本地 AI 编程智能体选型对比](https://bosagent.cn/local-ai-coding-agent)**：BosAgent 与 Cline、OpenCode、Aider、Goose 的运行形态与安全沙箱对比。
+
 ## 开发和许可
 
 `yarn dev` 启动开发版，`yarn test` 运行本地会话、模型配置和凭据存储测试，`yarn build` 检查 TypeScript 并编译应用。源码采用 MIT 许可，第三方组件保留各自条款。

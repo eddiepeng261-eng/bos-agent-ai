@@ -33,6 +33,13 @@ On first launch, select a provider or enter your OpenAI-compatible endpoint, mod
 
 Configure your own model provider in Settings → Models. Chat and Work sessions are stored locally. Doctor saves diagnostic packages to your computer. To update, rebuild from the newer source.
 
+## Architecture & guides
+
+- **[Open-Source Core vs. Full Workspace](https://bosagent.ai/open-source)**: Feature matrix comparing MIT-licensed `BosAgent Local` with the signed desktop + E2EE mobile companion release.
+- **[Local Ollama Desktop Agent Guide](https://bosagent.ai/ollama)**: Hardware memory tiers (8GB–64GB+ unified memory / VRAM) and zero-cost offline coding setup against `localhost:11434`.
+- **[E2EE Mobile Remote Control & Approval Cards](https://bosagent.ai/claude-code-remote)**: How encrypted QR pairing and verbatim one-time command approvals replace fragile `tmux` and SSH relays.
+- **[Local AI Coding Agent Comparison](https://bosagent.ai/local-ai-coding-agent)**: Architectural trade-offs across BosAgent, Cline, OpenCode, Aider, and Goose.
+
 ## Development and licensing
 
 Use `yarn dev` for development, `yarn test` for the local session, model configuration and credential store tests, and `yarn build` to type-check and compile. The project's own code is MIT licensed. Third-party components retain their original terms.
